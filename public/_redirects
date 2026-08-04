@@ -1,3 +1,0 @@
-# Netlify: send every unmatched path to the SPA shell so deep links and
-# refreshes on /projects/:slug resolve instead of 404ing.
-/*  /index.html  200
