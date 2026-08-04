@@ -1,0 +1,14 @@
+.section-page-title {
+  padding-top: 60px;
+}
+
+.section-page-title .page-title {
+  margin-bottom: 20px;
+}
+
+.section-page-title .breadcrumbs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}

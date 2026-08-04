@@ -1,0 +1,298 @@
+form {
+  position: relative;
+  z-index: 30;
+}
+form textarea,
+form input[type='text'],
+form input[type='password'],
+form input[type='datetime'],
+form input[type='datetime-local'],
+form input[type='date'],
+form input[type='month'],
+form input[type='time'],
+form input[type='week'],
+form input[type='number'],
+form input[type='email'],
+form input[type='url'],
+form input[type='search'],
+form input[type='tel'],
+form input[type='color'] {
+  outline: 0;
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+  width: 100%;
+  padding: 16px 12px 3px 0px;
+  border: 0;
+  background-color: transparent;
+  border-bottom: 1px solid var(--white-16);
+  color: var(--white);
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+form textarea::placeholder,
+form input[type='text']::placeholder,
+form input[type='password']::placeholder,
+form input[type='datetime']::placeholder,
+form input[type='datetime-local']::placeholder,
+form input[type='date']::placeholder,
+form input[type='month']::placeholder,
+form input[type='time']::placeholder,
+form input[type='week']::placeholder,
+form input[type='number']::placeholder,
+form input[type='email']::placeholder,
+form input[type='url']::placeholder,
+form input[type='search']::placeholder,
+form input[type='tel']::placeholder,
+form input[type='color']::placeholder {
+  color: var(--text-2);
+}
+form textarea:focus,
+form input[type='text']:focus,
+form input[type='password']:focus,
+form input[type='datetime']:focus,
+form input[type='datetime-local']:focus,
+form input[type='date']:focus,
+form input[type='month']:focus,
+form input[type='time']:focus,
+form input[type='week']:focus,
+form input[type='number']:focus,
+form input[type='email']:focus,
+form input[type='url']:focus,
+form input[type='search']:focus,
+form input[type='tel']:focus,
+form input[type='color']:focus {
+  border-color: var(--primary);
+}
+form button,
+form input[type='button'],
+form input[type='reset'],
+form input[type='submit'] {
+  background-color: transparent;
+  overflow: hidden;
+  padding: 0;
+}
+form textarea {
+  height: 150px;
+  border-radius: 32px;
+  resize: none;
+}
+form .form-content {
+  display: grid;
+  gap: 20px;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+select {
+  outline: 0;
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+  width: 100%;
+  padding: 0;
+  padding-bottom: 16px;
+  padding-left: 16px;
+  border: 0;
+  background-color: transparent;
+  border-bottom: 1px solid var(--white-16);
+  color: var(--white-64);
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  font-size: 18px;
+  letter-spacing: -0.18px;
+}
+select option {
+  background-color: var(--black);
+  padding-left: 10px;
+}
+
+.password-wrapper {
+  position: relative;
+}
+.password-wrapper .toggle-pass {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.tf-check {
+  position: relative;
+  background: transparent;
+  cursor: pointer;
+  outline: 0;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: 1px solid var(--line);
+  padding: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--white);
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+.tf-check:checked {
+  border-color: var(--black);
+  background-color: var(--black);
+}
+.tf-check:checked::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.tf-check::before {
+  font-weight: 500;
+  font-family: 'icomoon';
+  content: '\e930';
+  position: absolute;
+  color: var(--white);
+  opacity: 0;
+  font-size: 16px;
+  transform: scale(0);
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+.tf-check.style-white {
+  background-color: var(--black);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.checkbox-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.checkbox-wrap input {
+  padding: 0;
+}
+.checkbox-wrap label {
+  cursor: pointer;
+}
+
+.tf-field {
+  position: relative;
+}
+.tf-field .tf-lable {
+  cursor: text;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  pointer-events: none;
+  color: var(--white-64);
+}
+@media (min-width: 576px) {
+  .tf-field .tf-input:not(:placeholder-shown) ~ .tf-lable,
+  .tf-field .tf-input:focus ~ .tf-lable {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0;
+  }
+  .tf-field .tf-input::placeholder {
+    color: transparent;
+  }
+  .tf-field .tf-lable {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+@media (max-width: 575px) {
+  .tf-field {
+    display: grid;
+  }
+  .tf-field .tf-lable {
+    order: -1;
+  }
+  .tf-field .tf-input {
+    padding-top: 0;
+  }
+}
+
+.form-cta .form-content {
+  gap: 40px;
+  margin-bottom: 88px;
+}
+.form-cta .form-content input {
+  letter-spacing: -0.01em;
+}
+.form-cta .tf-grid-layout {
+  gap: 40px;
+}
+.form-cta .form-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+@media (min-width: 576px) {
+  .form-cta .form-content input {
+    font-size: 18px;
+    line-height: 22px;
+  }
+  .form-cta .nice-select .current {
+    color: var(--white-64);
+    font-size: 18px;
+    line-height: 22px;
+  }
+}
+@media (max-width: 1199px) {
+  .form-cta .form-content {
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  .form-cta .tf-grid-layout {
+    gap: 32px;
+  }
+}
+@media (max-width: 991px) {
+  .form-cta .form-content {
+    gap: 24px;
+  }
+  .form-cta .tf-grid-layout {
+    gap: 24px;
+  }
+}
+@media (max-width: 575px) {
+  .form-cta .nice-select {
+    padding-bottom: 3px;
+  }
+}
+
+.form-search {
+  position: relative;
+}
+.form-search fieldset input {
+  padding-right: 30px;
+}
+.form-search button {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%) rotateY(180deg);
+}

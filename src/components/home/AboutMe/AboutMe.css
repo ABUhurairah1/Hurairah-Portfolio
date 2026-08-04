@@ -1,0 +1,252 @@
+.section-about-me {
+  position: relative;
+}
+
+.section-about-me .s-img-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.section-about-me .s-img-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-about-me .s-img-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4392156863);
+  z-index: 1;
+}
+
+.section-about-me .col-left {
+  position: relative;
+  margin-bottom: 50px;
+}
+
+.section-about-me .col-left .badget {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  border-radius: 50%;
+  box-shadow:
+    0px 0.25px 0.25px 0px rgba(255, 255, 255, 0.3215686275) inset,
+    0px 0.75px 0.25px 0px rgba(255, 255, 255, 0.1215686275) inset,
+    0px 4px 16px 0px rgba(255, 255, 255, 0.1607843137) inset,
+    0px -12px 16px 0px rgba(255, 255, 255, 0.0588235294) inset,
+    0px 0px 0px 0.75px rgba(0, 0, 0, 0.5607843137),
+    0px 3px 6px 0px rgba(0, 0, 0, 0.1882352941),
+    0px 10px 10px 0px rgba(0, 0, 0, 0.0588235294),
+    0px 12px 16px 0px rgba(0, 0, 0, 0.0588235294),
+    0px 23px 14px 0px rgba(0, 0, 0, 0.0588235294);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+
+.section-about-me .col-left .badget img {
+  animation: spin 10s linear infinite;
+}
+
+.section-about-me .col-left .signature .signature-mark {
+  margin: 0;
+  color: var(--white);
+  font-size: 28px;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.section-about-me .col-left .signature {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.section-about-me .davies-video {
+  position: relative;
+  display: flex;
+}
+
+.section-about-me .davies-video .video {
+  background-blend-mode: luminosity;
+  max-height: 666px;
+  aspect-ratio: 0.8003003003;
+  filter: grayscale(100%);
+}
+
+.section-about-me .davies-video .overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.section-about-me .davies-video .overlay.mark-1 {
+  background: linear-gradient(
+    270deg,
+    #000 0%,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0) 80%,
+    #000 100%
+  );
+}
+
+.section-about-me .davies-video .overlay.mark-2 {
+  background: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0) 80%,
+    #000 100%
+  );
+}
+
+.section-about-me .col-right .br-line {
+  background-color: rgba(255, 255, 255, 0.1607843137);
+  display: flex;
+  margin-bottom: 40px;
+  margin-top: 40px;
+}
+
+@media (min-width: 1200px) {
+  .section-about-me .col-left .badget {
+    transform: translate(50%, -50%);
+    right: 0;
+  }
+  .section-about-me .col-left .signature {
+    bottom: 40px;
+  }
+  .section-about-me .col-right .br-line {
+    margin-bottom: 88px;
+    margin-top: 88px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .section-about-me .badget {
+    max-width: 100px;
+  }
+}
+
+.experience-list {
+  display: grid;
+  gap: 16px;
+}
+
+.experience-list li {
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.experience-list li:first-child {
+  color: var(--white-64);
+}
+
+.experience-list .exp_name {
+  flex: 1;
+}
+
+.experience-list .exp_year {
+  color: var(--white-64);
+  min-width: 109px;
+  text-align: end;
+}
+
+.section-about-me-v2 .davies-video {
+  position: relative;
+  display: flex;
+}
+
+.section-about-me-v2 .davies-video .video {
+  background-blend-mode: luminosity;
+  min-height: 500px;
+  aspect-ratio: 1.7777777778;
+  filter: grayscale(100%);
+  z-index: 0;
+}
+
+.section-about-me-v2 .davies-video .overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.section-about-me-v2 .davies-video .overlay.mark {
+  background:
+    linear-gradient(
+      270deg,
+      #000 0%,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0) 80%,
+      #000 100%
+    ),
+    linear-gradient(
+      180deg,
+      #000 0%,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0) 80%,
+      #000 100%
+    );
+}
+
+.section-about-me-v2 .davies-video .overlay.bg-effect {
+  background: var(--white);
+  mix-blend-mode: color-burn;
+}
+
+.section-about-me-v2 .about-main {
+  position: relative;
+}
+
+.section-about-me-v2 .about-main .content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.section-about-me-v2 .about-main .top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.section-about-me-v2 .about-main .text-color-change {
+  max-width: 642px;
+}
+
+.section-about-me-v2 .award-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-about-me-v2 .award-main .badget img {
+  animation: spin 10s linear infinite;
+}
+
+.section-about-me-v2 .award-main .experience-list {
+  max-width: 533px;
+  width: 100%;
+}

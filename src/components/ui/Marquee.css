@@ -1,0 +1,60 @@
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-x var(--marquee-duration, 20s) linear infinite;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee--right .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee--up .marquee__track {
+  flex-direction: column;
+  width: 100%;
+  animation-name: marquee-y;
+}
+
+.marquee--up .marquee__group {
+  flex-direction: column;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-1 * var(--marquee-shift, 33.333%)), 0, 0);
+  }
+}
+
+@keyframes marquee-y {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, calc(-1 * var(--marquee-shift, 33.333%)), 0);
+  }
+}
+
+/* A continuously moving band is exactly what this setting is for. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+}

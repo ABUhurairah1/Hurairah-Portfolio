@@ -1,0 +1,655 @@
+.group-btn {
+  display: flex;
+  align-items: center;
+}
+
+.text-has-dot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+@media (min-width: 1200px) {
+  .text-has-dot {
+    gap: 12px;
+  }
+}
+
+.wg-feature-v01 {
+  box-shadow: 0px 0px 0px 1px rgba(255, 255, 255, 0.0509803922) inset;
+  position: relative;
+  display: grid;
+}
+.wg-feature-v01 .feature-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 28px 28px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.wg-feature-v01 .feature-content .tag {
+  margin-bottom: 8px;
+}
+.wg-feature-v01 .feature-content > * {
+  position: relative;
+  z-index: 1;
+}
+.wg-feature-v01 .feature-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
+  backdrop-filter: blur(2px);
+  z-index: 0;
+}
+
+.wg-process {
+  border: 1px solid var(--white-16);
+  padding: 28px;
+  position: relative;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  background-color: var(--black);
+}
+.wg-process .bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+}
+.wg-process .bg-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wg-process .img-icon {
+  margin-bottom: 30px;
+}
+.wg-process .title {
+  margin-bottom: 24px;
+}
+.wg-process .br-line {
+  background-color: var(--white-16);
+  display: flex;
+  margin-bottom: 24px;
+}
+.wg-process .bot {
+  display: flex;
+  align-items: end;
+  gap: 24px;
+}
+.wg-process .bot .img-item {
+  flex-shrink: 0;
+}
+.wg-process .content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.wg-process:hover {
+  border-color: var(--primary);
+}
+.wg-process:hover .bg-img {
+  opacity: 1;
+  visibility: visible;
+}
+@media (min-width: 992px) {
+  .wg-process .desc {
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    overflow: hidden;
+  }
+  .wg-process .content {
+    height: 100%;
+  }
+}
+@media (min-width: 1200px) {
+  .wg-process {
+    aspect-ratio: 1;
+  }
+}
+@media (max-width: 1199px) {
+  .wg-process {
+    padding: 20px 15px;
+  }
+  .wg-process .img-icon {
+    max-width: 80px;
+  }
+}
+@media (max-width: 767px) {
+  .wg-process .bot {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+.wg-service {
+  position: relative;
+}
+.wg-service .bg-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.wg-service .bg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.wg-service .bg-image .img-item {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 0, 0, 0.5607843137);
+  backdrop-filter: blur(24px);
+}
+.wg-service .image {
+  position: relative;
+}
+.wg-service .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-height: 530px;
+}
+.wg-service .image,
+.wg-service .image-2 {
+  box-shadow: 0px 0px 0px 1px rgba(255, 255, 255, 0.0509803922) inset;
+}
+.wg-service .action {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translate(50%, -50%);
+}
+.wg-service .action.active-2 {
+  right: 100%;
+}
+.wg-service .title {
+  margin-bottom: 16px;
+}
+.wg-service .br-line {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+.wg-service .tf-list {
+  gap: 16px;
+  margin-bottom: 60px;
+}
+@media (max-width: 1199px) {
+  .wg-service .br-line {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+  .wg-service .tf-list {
+    margin-bottom: 40px;
+  }
+}
+@media (max-width: 991px) {
+  .wg-service .image {
+    margin-bottom: 30px;
+  }
+  .wg-service .action {
+    right: 55px;
+  }
+}
+@media (max-width: 575px) {
+  .wg-service .image img {
+    max-height: 300px;
+  }
+}
+
+.wg-tech {
+  padding: 24px 0px 23px;
+  border-bottom: 1px solid var(--white-16);
+  position: relative;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+.wg-tech .tech_text {
+  /* Was --white-32 (2.68:1 on black). --white-50 reads the same as "idle"
+     while clearing 3:1 for the large type this section uses. */
+  color: var(--white-50);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.wg-tech > .tech_text {
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  opacity: 1;
+  visibility: visible;
+}
+.wg-tech .infiniteSlide_tech_main {
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--primary-rgb), 0.08);
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+}
+.wg-tech .infiniteSlide_tech > * {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+.wg-tech .infiniteSlide_tech .tech_text .text {
+  color: var(--white);
+}
+.wg-tech .infiniteSlide_tech .tech_text .process {
+  color: var(--primary);
+}
+.wg-tech .app_icon {
+  box-shadow:
+    0px 0.5px 0.5px 0px rgba(255, 255, 255, 0.3215686275) inset,
+    0px 1px 0.5px 0px rgba(255, 255, 255, 0.1215686275) inset,
+    0px 4px 16px 0px rgba(255, 255, 255, 0.1607843137) inset,
+    0px -12px 16px 0px rgba(255, 255, 255, 0.0588235294) inset,
+    0px 0px 0px 1px rgba(0, 0, 0, 0.5607843137),
+    0px 3px 6px 0px rgba(0, 0, 0, 0.1882352941),
+    0px 10px 10px 0px rgba(0, 0, 0, 0.0588235294),
+    0px 12px 16px 0px rgba(0, 0, 0, 0.0588235294),
+    0px 23px 14px 0px rgba(0, 0, 0, 0.0588235294);
+  backdrop-filter: blur(12px);
+  border-radius: 999px;
+}
+.wg-tech:hover,
+.wg-tech.active {
+  border-color: rgba(var(--primary-rgb), 0.16);
+}
+.wg-tech:hover .infiniteSlide_tech_main,
+.wg-tech.active .infiniteSlide_tech_main {
+  opacity: 1;
+  visibility: visible;
+}
+.wg-tech:hover > .tech_text,
+.wg-tech.active > .tech_text {
+  opacity: 0;
+  visibility: hidden;
+}
+@media (max-width: 991px) {
+  .wg-tech .infiniteSlide_tech > * {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}
+
+.wg-indicator {
+  text-align: center;
+}
+.wg-indicator .indicate-title {
+  margin-bottom: 24px;
+}
+.wg-indicator .indicate-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+@media (min-width: 1200px) {
+  .wg-indicator .indicate-title {
+    margin-bottom: 40px;
+  }
+}
+
+.wg-plan {
+  padding: 48px;
+  padding-top: 0;
+  position: relative;
+}
+.wg-plan .br-line {
+  display: flex;
+  height: 2px;
+  margin-bottom: 26px;
+}
+.wg-plan .plan-name,
+.wg-plan .plan-desc,
+.wg-plan .btn-action {
+  margin-bottom: 40px;
+}
+.wg-plan .plan-price {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: start;
+  gap: 6px;
+  letter-spacing: -0.8px;
+}
+.wg-plan .benefit-list {
+  gap: 16px;
+}
+.wg-plan .benefit-list li:not(.benefit_title) span {
+  color: var(--white-64);
+}
+.wg-plan .bg-img {
+  position: absolute;
+  inset: 0;
+}
+.wg-plan .bg-img.bg-img_1 {
+  background-image: url('@/assets/images/item/start.png');
+  background-repeat: repeat-y;
+  background-position: center;
+  animation: moveUp 60s linear infinite;
+}
+.wg-plan .bg-img.bg-img_2 {
+  display: flex;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+}
+.wg-plan .bg-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wg-plan.style-2 {
+  border: 1px solid rgba(var(--primary-rgb), 0.16);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+}
+.wg-plan.style-2.type-2 {
+  background-color: rgba(7, 196, 44, 0.0509803922);
+}
+.wg-plan.style-2.type-2 .bg-img {
+  overflow: hidden;
+  filter: blur(320px);
+}
+.wg-plan.style-2.type-2 .bg-img img {
+  transform: unset;
+  mix-blend-mode: overlay;
+  filter: blur(160px);
+}
+.wg-plan.style-2.type-3 {
+  border-color: rgba(255, 255, 255, 0.1019607843);
+  background-color: rgba(255, 255, 255, 0.0509803922);
+}
+@media (min-width: 1200px) {
+  .wg-plan .br-line {
+    margin-bottom: 46px;
+  }
+}
+@media (max-width: 1199px) {
+  .wg-plan {
+    padding: 20px 15px;
+    padding-top: 0;
+  }
+}
+
+.wg-work {
+  box-shadow: 0px 0px 0px 1px rgba(255, 255, 255, 0.0509803922) inset;
+  position: relative;
+}
+.wg-work .work-image img,
+.wg-work .work-image video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 350px;
+}
+.wg-work .work-content {
+  position: absolute;
+  inset: 0;
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.wg-work .work_top,
+.wg-work .work_bottom {
+  display: flex;
+  justify-content: space-between;
+}
+.wg-work .work_bottom {
+  align-items: end;
+}
+@media (min-width: 1200px) {
+  .wg-work .work-content {
+    padding: 32px;
+  }
+  .wg-work .work-content .tf-list {
+    gap: 16px;
+  }
+}
+
+.wg-tech-v2 {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  border: 1px solid var(--white-32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+.wg-tech-v2 .tech-name {
+  margin-bottom: 24px;
+}
+.wg-tech-v2 .tech-desc {
+  margin-bottom: 32px;
+  color: var(--white-64);
+}
+.wg-tech-v2 .tech-content {
+  position: relative;
+  z-index: 2;
+}
+.wg-tech-v2 > canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+}
+.wg-tech-v2:hover {
+  background:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.56)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 100%),
+    radial-gradient(65.62% 65.62% at 50% 50%, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0) 100%);
+  box-shadow:
+    0px 0.5px 0.5px 0px rgba(255, 255, 255, 0.3215686275) inset,
+    0px 1px 0.5px 0px rgba(255, 255, 255, 0.1215686275) inset,
+    0px 4px 16px 0px rgba(255, 255, 255, 0.1607843137) inset,
+    0px -12px 16px 0px rgba(255, 255, 255, 0.0588235294) inset,
+    0px 0px 0px 1px rgba(0, 0, 0, 0.5607843137),
+    0px 3px 6px 0px rgba(0, 0, 0, 0.1882352941),
+    0px 10px 10px 0px rgba(0, 0, 0, 0.0588235294),
+    0px 12px 16px 0px rgba(0, 0, 0, 0.0588235294),
+    0px 23px 14px 0px rgba(0, 0, 0, 0.0588235294);
+}
+@media (min-width: 1200px) {
+  .wg-tech-v2 .tech-name {
+    margin-bottom: 40px;
+  }
+  .wg-tech-v2 .tech-desc {
+    margin-bottom: 52px;
+  }
+}
+@media (max-width: 1199px) {
+  .wg-tech-v2 > canvas {
+    display: none;
+  }
+}
+
+/* The preloader is styled entirely by the inline <style> in index.html — it has
+   to paint before this file has been fetched, so a copy of its rules here would
+   only be dead weight that the ID selectors there outrank anyway. */
+
+/*-- Button Go Top --*/
+#goTop {
+  position: fixed;
+  padding: 0;
+  bottom: 40px;
+  right: 20px;
+  width: 38px;
+  height: 38px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 20px;
+  text-align: center;
+  line-height: 50px;
+  cursor: pointer;
+  border: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  box-shadow: 0px 4px 20px 0px rgba(255, 255, 255, 0.1019607843);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+#goTop .border-progress {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  border: 1px solid var(--primary);
+  mask-image: conic-gradient(var(--primary) var(--progress-angle, 0deg), transparent 0);
+  -webkit-mask-image: conic-gradient(var(--primary) var(--progress-angle, 0deg), transparent 0);
+  content: '';
+  z-index: 1;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+#goTop.show {
+  opacity: 1;
+  visibility: visible;
+}
+#goTop .icon {
+  font-size: 12px;
+  color: var(--primary);
+  transform: rotate(-90deg);
+  aspect-ratio: 1;
+}
+#goTop .ic-wrap {
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  animation: iconBounce 2s linear 0s infinite;
+  display: flex;
+}
+#goTop:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+@media (min-width: 992px) {
+  #goTop {
+    right: 40px;
+  }
+}
+
+.tf-left-bar {
+  position: fixed;
+  left: 15px;
+  top: 100px;
+  z-index: 1001;
+}
+.tf-left-bar .btn-setting-color {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 20px;
+  background-color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  animation: spin 10s infinite ease;
+  margin-bottom: 30px;
+}
+@media (max-width: 767px) {
+  .tf-left-bar {
+    display: none;
+  }
+}
+
+.settings-color {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+/* Swatch colours come from data/theme.ts (applied inline), not :nth-child. */
+.settings-color .choose-item {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  position: relative;
+}
+.settings-color .choose-item::before {
+  position: absolute;
+  content: '';
+  border: 1px solid #fff;
+  border-radius: 50%;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+.settings-color .choose-item.active::before {
+  opacity: 1;
+}
+
+.logo-site .icon {
+  font-size: 40px;
+  color: var(--primary);
+}
+
+/* Monogram in place of the template's `icon-davies-logo` glyph. */
+.logo-site .logo-monogram,
+.logo-custom .logo-monogram {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--primary);
+}

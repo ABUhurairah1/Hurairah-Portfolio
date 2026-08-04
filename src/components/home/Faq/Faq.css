@@ -1,0 +1,22 @@
+.section-faq.type-2 .s-header .text {
+  gap: 0px 16px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .section-faq.type-2 .s-header .title {
+    display: grid;
+    place-items: center;
+  }
+  .section-faq.type-2 .s-header .title br {
+    display: none;
+  }
+  .section-faq.type-2 .s-header .text {
+    gap: 8px;
+  }
+  .section-faq.type-2 .s-header .icon {
+    width: 40px;
+    aspect-ratio: 1;
+  }
+}

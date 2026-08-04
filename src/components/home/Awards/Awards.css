@@ -1,0 +1,100 @@
+.section-award {
+  position: relative;
+  overflow: hidden;
+}
+
+.section-award .col-right {
+  padding-bottom: 492px;
+}
+
+.section-award .award-list {
+  display: grid;
+  gap: 4px;
+}
+
+.section-award .award-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-award .award-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Was --white-32 (2.68:1 on black), which failed AA for both the platform
+     name and the smaller tally beside it. The active row is still pure white,
+     so the emphasis contrast the design relies on is unchanged. */
+  color: var(--white-50);
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.section-award .tf-swiper {
+  height: 152px;
+}
+
+.section-award .tf-swiper .swiper-slide.swiper-slide-active .award-item {
+  color: var(--white);
+}
+
+.section-award .tf-swiper.swiper-t2 .award-item {
+  color: var(--black-32);
+}
+
+.section-award .tf-swiper.swiper-t2 .swiper-slide.swiper-slide-active .award-item {
+  color: var(--black);
+}
+
+@media (max-width: 767px) {
+  .section-award .tf-swiper {
+    height: 86px;
+  }
+}
+
+@media (max-width: 425px) {
+  .section-award .col-right {
+    padding-bottom: 400px;
+  }
+}
+
+.flip-image-list {
+  position: relative;
+  height: 100%;
+}
+
+.flip-image {
+  width: 300px;
+  height: 300px;
+  border-radius: 16px;
+  background-size: cover;
+  background-position: center;
+  transform: translateX(150vw);
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: all;
+}
+
+.flip-image img {
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+}
+
+.flip-image:hover img {
+  transform: translateY(-20px);
+}
+
+@media (max-width: 767px) {
+  .flip-image {
+    width: 150px;
+    height: 150px;
+  }
+}

@@ -1,0 +1,119 @@
+.section-hero-v1 {
+  padding-top: 120px;
+  padding-bottom: 60px;
+  min-height: 900px;
+  position: relative;
+  display: flex;
+  align-items: end;
+}
+
+/* The template's scale was tuned for a six-letter wordmark; "HURAIRAH" is
+   eight, so it is stepped down to keep the name inside its column instead of
+   running under the intro copy on the right. */
+.section-hero-v1 .davies-large {
+  font-size: clamp(56px, 11.6vw, 150px);
+  line-height: clamp(68px, 10.2vw, 132px);
+  font-weight: 550;
+  letter-spacing: -0.06em;
+}
+
+.section-hero-v1 .overlay {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  z-index: 0;
+  height: 200px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
+}
+
+.section-hero-v1 .bg-video {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.section-hero-v1 .bg-video .video-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--primary);
+  mix-blend-mode: hue;
+  pointer-events: none;
+}
+
+.section-hero-v1 .bg-video .video-overlay-2 {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  opacity: 0.18;
+}
+
+.section-hero-v1 .content-wrap {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.section-hero-v1 .content-wrap .container {
+  height: 100%;
+}
+
+.section-hero-v1 .col-left .tf-list {
+  margin-bottom: 273px;
+}
+
+.section-hero-v1 .col-right .top {
+  margin-bottom: 303px;
+}
+
+.section-hero-v1 .col-right .desc {
+  margin-bottom: 40px;
+}
+
+.section-hero-v1 .col-left,
+.section-hero-v1 .col-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+@media (min-width: 1200px) {
+  .section-hero-v1 .col-right .top {
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 1599px) {
+  .section-hero-v1 {
+    min-height: 100vh;
+  }
+  .section-hero-v1 .col-left .tf-list {
+    margin-bottom: 150px;
+  }
+  .section-hero-v1 .col-right .top {
+    margin-bottom: 150px;
+  }
+  .section-hero-v1 .col-right .desc {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-hero-v1 .col-left {
+    margin-bottom: 50px;
+    height: unset;
+  }
+  .section-hero-v1 .col-left .tf-list {
+    margin-bottom: 30px;
+  }
+  .section-hero-v1 .col-right .top {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 575px) {
+  .section-hero-v1 {
+    min-height: 500px;
+  }
+}

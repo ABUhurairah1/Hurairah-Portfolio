@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+.DS_Store
+*.log
+
+# The repaired HTTrack mirror of the original template. Kept locally as a
+# visual reference for side-by-side comparison; not part of the app.
+legacy/

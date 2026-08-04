@@ -1,0 +1,53 @@
+.section-pricing {
+  position: relative;
+}
+
+.section-pricing .bg-img {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+
+.section-pricing .bg-img img {
+  width: 100%;
+  transform: translateY(25%);
+}
+
+.section-pricing .pricing-tab_btn {
+  margin-bottom: 88px;
+}
+
+.section-pricing .tf-grid-layout {
+  gap: 24px;
+}
+
+@media (min-width: 1440px) {
+  .section-pricing {
+    padding-top: 150px;
+    padding-bottom: 300px;
+  }
+  .section-pricing.type-2 {
+    padding-bottom: 120px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .section-pricing .pricing-tab_btn {
+    margin-bottom: 40px;
+  }
+  .section-pricing .tf-grid-layout {
+    gap: 30px 12px;
+  }
+}
+
+@media (max-width: 991px) {
+  .section-pricing .wg-plan:last-child {
+    grid-column: 1/-1;
+  }
+}

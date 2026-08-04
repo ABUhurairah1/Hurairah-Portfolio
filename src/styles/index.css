@@ -1,0 +1,29 @@
+/* Global style layer, imported once from main.tsx.
+ * Order matters: tokens -> fonts/icons -> reset -> type -> utilities -> grid
+ * -> shared components. Per-section styles are co-located with their
+ * components and imported there. */
+@import './tokens.css';
+@import './fonts.css';
+@import './icons.css';
+@import './base.css';
+@import './typography.css';
+@import './utilities.css';
+@import './grid-compat.css';
+@import './layout.css';
+@import './animation.css';
+@import './header.css';
+@import './footer.css';
+@import './offcanvas.css';
+@import './button.css';
+@import './box-icon.css';
+@import './hover.css';
+@import './form.css';
+@import './tabs.css';
+@import './accordion.css';
+@import './carousel.css';
+@import './nice-select.css';
+@import './testimonial.css';
+@import './blog.css';
+@import './element.css';
+@import './section-misc.css';
+@import './app.css';

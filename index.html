@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-color-primary="color-primary-1">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="theme-color" content="#000000" />
+
+    <!-- The hero poster carries the first paint; the background video itself is
+         deferred until the browser is idle (see Hero.tsx). -->
+    <link rel="preload" as="image" href="/videos/corridor-poster.jpg" fetchpriority="high" />
+    <script>
+      // Apply the saved accent before first paint so the swatch never flashes.
+      // The preloader paints before the stylesheet lands, so it cannot read
+      // --primary from tokens.css; mirror the chosen hex into a variable of its
+      // own. Keep this map in sync with [data-color-primary] in tokens.css.
+      try {
+        var accents = {
+          'color-primary-1': '#07c42c',
+          'color-primary-2': '#f8c736',
+          'color-primary-3': '#f5772e',
+          'color-primary-4': '#2ac6f8',
+          'color-primary-5': '#8dca37',
+          'color-primary-6': '#6c34fa',
+          'color-primary-7': '#f14444',
+          'color-primary-8': '#e14392',
+        };
+        var a = localStorage.getItem('accent-color');
+        if (a && accents[a]) document.documentElement.setAttribute('data-color-primary', a);
+        document.documentElement.style.setProperty(
+          '--preloader-accent',
+          accents[a] || accents['color-primary-1']
+        );
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="counter-scroll">
+    <!--
+      A direct port of gsapAnimation.js -> loader(): same eight bars, same two-
+      at-a-time pacing, same clip wipe, same `window.load` trigger, and it
+      replays on every full page load exactly as the legacy site did.
+
+      Markup, styles and animation all live here rather than in React or in the
+      stylesheet. The overlay has to be on screen before the bundle arrives, and
+      the Web Animations API covers this timeline without gsap, so nothing about
+      it waits on JavaScript that has not downloaded yet.
+
+      Skipped for visitors who prefer reduced motion — a full-screen flashing
+      wipe is what that setting exists to prevent. That is the one intentional
+      departure from the legacy behaviour.
+    -->
+    <style>
+      #preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999999;
+        background-color: #000;
+        overflow: hidden;
+        clip-path: inset(0 0 0 0);
+      }
+      #preloader .site-name {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+      }
+      #preloader .site-name span {
+        font-family: 'Figtree', system-ui, sans-serif;
+        font-size: 80px;
+        /* The grid parent blockifies this span, so it takes a line box of its
+           own. Without an explicit ratio it would inherit the body's fixed
+           24px and crop the 80px glyphs top and bottom. */
+        line-height: 1.1;
+        font-weight: 800;
+        color: #fff;
+        text-transform: uppercase;
+      }
+      @media (max-width: 767px) {
+        #preloader .site-name span {
+          font-size: 40px;
+        }
+      }
+      #preloader .preloader-gutters {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+      }
+      #preloader .bar {
+        position: relative;
+        width: 12.5%;
+        height: 100%;
+      }
+      #preloader .inner-bar {
+        position: absolute;
+        inset: 0 auto 0 0;
+        /* Legacy grew these bars by animating `width`, which is a layout
+           property: every frame re-runs layout on the main thread, so anything
+           else running there stalls the fill. A full-width bar scaled from the
+           left draws the identical rectangle on the compositor instead. */
+        width: 100%;
+        height: 100%;
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
+        background-color: var(--preloader-accent, #07c42c);
+      }
+    </style>
+
+    <div id="preloader" class="preloader overflow-hidden" aria-hidden="true">
+      <div class="site-name"><span>ABU HURAIRAH</span></div>
+      <div class="preloader-gutters">
+        <div class="bar"><div class="inner-bar"></div></div>
+        <div class="bar"><div class="inner-bar"></div></div>
+        <div class="bar"><div class="inner-bar"></div></div>
+        <div class="bar"><div class="inner-bar"></div></div>
+        <div class="bar"><div class="inner-bar"></div></div>
+        <div class="bar"><div class="inner-bar"></div></div>
+        <div class="bar"><div class="inner-bar"></div></div>
+        <div class="bar"><div class="inner-bar"></div></div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var root = document.getElementById('preloader');
+        if (!root) return;
+
+        // Idempotent: the safety timeout below and the wipe both call it.
+        function done() {
+          root.remove();
+        }
+
+        try {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            root.remove();
+            return;
+          }
+        } catch (e) {}
+
+        // Anything unexpected here would leave a full-screen overlay pinned over
+        // the site, so every failure path clears it rather than trapping it.
+        if (typeof root.animate !== 'function') return done();
+
+        var started = false;
+        function start() {
+          if (started) return;
+          started = true;
+          try {
+            var bars = [].slice.call(root.querySelectorAll('.inner-bar'));
+            var STEP = 600;
+
+            // Bars fill two at a time: half the step racing to a random width,
+            // half covering whatever is left. Same 0.3s + 0.3s pacing per pair
+            // as gsapAnimation.js -> loader().
+            bars.forEach(function (bar, i) {
+              bar.animate(
+                [
+                  { transform: 'scaleX(0)', offset: 0 },
+                  { transform: 'scaleX(' + Math.random().toFixed(3) + ')', offset: 0.5 },
+                  { transform: 'scaleX(1)', offset: 1 },
+                ],
+                {
+                  duration: STEP,
+                  delay: Math.floor(i / 2) * STEP,
+                  easing: 'linear',
+                  fill: 'forwards',
+                }
+              );
+            });
+
+            root
+              .animate([{ clipPath: 'inset(0 0 0 0%)' }, { clipPath: 'inset(0 0 0 100%)' }], {
+                duration: 300,
+                delay: Math.ceil(bars.length / 2) * STEP,
+                easing: 'linear',
+                fill: 'forwards',
+              })
+              .finished.then(done, done);
+
+            // Backstop for a tab that is throttled or backgrounded mid-run.
+            setTimeout(done, Math.ceil(bars.length / 2) * STEP + 3000);
+          } catch (e) {
+            done();
+          }
+        }
+
+        // Legacy hung the wipe off `$(window).on("load")`. Matching that is not
+        // just for fidelity: by then the bundle has parsed and the images have
+        // settled, so nothing is left to contend for the main thread mid-run.
+        // Starting earlier meant React's boot — a 383ms task under a 4x CPU
+        // throttle — landed in the middle of the fill and froze it.
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true });
+
+        // Legacy could rely on `load` firing because it was a plain static page.
+        // A stalled request here would hold a full-screen overlay over the site
+        // indefinitely, so cap the wait and run anyway.
+        setTimeout(function () {
+          if (document.readyState !== 'complete') start();
+        }, 8000);
+      })();
+    </script>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

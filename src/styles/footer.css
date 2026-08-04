@@ -1,0 +1,109 @@
+.tf-footer .footer-inner {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+.tf-footer .br-line {
+  background-color: var(--white-16);
+  display: flex;
+}
+.tf-footer.style-2 .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.tf-footer.style-2 .footer-bottom {
+  padding-bottom: 28px;
+}
+.tf-footer.style-2 .footer-bottom .right {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+@media (min-width: 1200px) {
+  .tf-footer.style-2 .footer-bottom .img-agency {
+    height: 290px;
+  }
+}
+@media (max-width: 575px) {
+  .tf-footer.style-2 .footer-bottom .bottom {
+    justify-content: center;
+  }
+  .tf-footer.style-2 .footer-bottom .right {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.footer-menu-list {
+  display: grid;
+  gap: 4px;
+}
+.footer-menu-list a {
+  font-weight: 450;
+}
+
+.footer-bottom {
+  padding-bottom: 60px;
+}
+.footer-bottom .img-agency {
+  margin-bottom: 40px;
+  display: flex;
+}
+/* Replaces the template's wordmark PNG: the name set in Figtree, scaled to
+   fill the container the image used to occupy. */
+.footer-bottom .agency-wordmark {
+  width: 100%;
+  margin: 0;
+  color: var(--white);
+  font-weight: 800;
+  font-size: clamp(40px, 12.2vw, 216px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.footer-bottom .bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+@media (min-width: 1200px) {
+  .footer-bottom .img-agency {
+    height: 269px;
+    align-items: center;
+  }
+}
+
+.action-go-top {
+  gap: 6px;
+}
+.action-go-top .icon-arrow-long-right {
+  transform: rotate(-90deg);
+}
+
+.footer-inner .title {
+  margin-bottom: 30px;
+}
+.footer-inner .footer-menu-list {
+  margin-bottom: 30px;
+}
+
+.footer-area {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0px 40px 40px;
+}
+@media (max-width: 1199px) {
+  .footer-area {
+    padding: 0px 15px 30px;
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */

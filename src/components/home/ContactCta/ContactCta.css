@@ -1,0 +1,25 @@
+.section-cta {
+  position: relative;
+}
+
+.section-cta .bg-img {
+  position: absolute;
+  z-index: -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.section-cta .bg-img img {
+  width: 100%;
+  transform: translateY(-35%);
+}
+
+@media (min-width: 1440px) {
+  .section-cta {
+    padding-bottom: 180px;
+  }
+}

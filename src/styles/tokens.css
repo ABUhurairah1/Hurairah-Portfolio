@@ -1,0 +1,118 @@
+/* Design tokens.
+ * The `:root` palette is the template's original, plus the spacing / radius /
+ * font / z-index / breakpoint layer it never had (those values were hard-coded
+ * throughout the stylesheet). */
+:root {
+  /* --- colour (original) --- */
+  --white: #ffffff;
+  --black: #000000;
+  --primary: #07c42c;
+  --primary-rgb: 7, 196, 44;
+  --white-50: #ffffff80;
+  --white-64: #ffffffa3;
+  --white-32: #ffffff52;
+  --white-16: #ffffff29;
+  --black-64: #000000a3;
+  --black-32: #00000052;
+  --line-2: #cccccc;
+  --shadow-1: #a3a3a340;
+  --verified: #00bf43;
+  --success: #3dab25;
+  --surface: #d8d8d8;
+
+  /* --- new: type --- */
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font_instrument: var(--font-body);
+
+  /* --- new: spacing (the `flat-spacing` scale, previously hard-coded) --- */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-120: 120px;
+  --section-padding: 120px;
+  --section-padding-lg: 80px;
+  --section-padding-md: 60px;
+
+  /* --- new: radii --- */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* --- new: layout --- */
+  --container-max: 1326px;
+  --container-gutter: 24px;
+
+  /* --- new: one documented breakpoint scale.
+   * The original mixed Bootstrap's (576/768/992/1200/1400) with its own
+   * (1440/1600). Both are kept, named, and used consistently from here on. */
+  --bp-sm: 576px;
+  --bp-md: 768px;
+  --bp-lg: 992px;
+  --bp-xl: 1200px;
+  --bp-xxl: 1400px;
+  --bp-wide: 1440px;
+  --bp-ultra: 1600px;
+
+  /* --- new: z-index scale --- */
+  --z-base: 1;
+  --z-sticky: 100;
+  --z-header: 100;
+  --z-gotop: 900;
+  --z-offcanvas: 3000;
+  --z-preloader: 9999;
+
+  /* --- new: motion --- */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.3s;
+  --dur: 0.6s;
+}
+
+/* Accent themes — set via `data-color-primary` on <html> (see useAccentColor). */
+[data-color-primary='color-primary-1'] {
+  --primary: #07c42c;
+  --primary-rgb: 7, 196, 44;
+}
+
+[data-color-primary='color-primary-2'] {
+  --primary: #f8c736;
+  --primary-rgb: 248, 199, 54;
+}
+
+[data-color-primary='color-primary-3'] {
+  --primary: #f5772e;
+  --primary-rgb: 245, 119, 46;
+}
+
+[data-color-primary='color-primary-4'] {
+  --primary: #2ac6f8;
+  --primary-rgb: 42, 198, 248;
+}
+
+[data-color-primary='color-primary-5'] {
+  --primary: #8dca37;
+  --primary-rgb: 141, 202, 55;
+}
+
+[data-color-primary='color-primary-6'] {
+  --primary: #6c34fa;
+  --primary-rgb: 108, 52, 250;
+}
+
+[data-color-primary='color-primary-7'] {
+  --primary: #f14444;
+  --primary-rgb: 241, 68, 68;
+}
+
+[data-color-primary='color-primary-8'] {
+  --primary: #e14392;
+  --primary-rgb: 225, 67, 146;
+}
