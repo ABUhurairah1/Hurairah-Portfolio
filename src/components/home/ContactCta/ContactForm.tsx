@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { site } from '@/data/site';
 import { Select } from '@/components/ui/Select';
+import { Button } from '@/components/ui/Button';
 import {
   submitContactForm,
   validateContact,
@@ -203,11 +204,9 @@ export function ContactForm() {
       </div>
 
       <div className="form-action">
-        <button type="submit" className="tf-btn" disabled={status === 'sending'}>
-          <span className="text-caption">
-            {status === 'sending' ? 'SENDING…' : 'SUBMIT MESSAGE'}
-          </span>
-        </button>
+        <Button type="submit" variant="primary" loading={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send Message'}
+        </Button>
         <p className="text-body-1">
           say hello -{' '}
           <a href={`mailto:${site.email}`} className="text-primary">

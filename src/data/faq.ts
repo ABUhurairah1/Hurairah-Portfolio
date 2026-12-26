@@ -1,34 +1,35 @@
 import type { FaqItem } from '@/types';
 
+/** Buyer-friendly FAQ written in plain English for non-technical clients & founders. */
 export const faqs: FaqItem[] = [
   {
-    id: 'ai-only',
-    question: 'Do you only build AI products?',
+    id: 'non-tech',
+    question: 'Do I need to be technical to work with you?',
     answer:
-      'No. I’m equally comfortable in standard full-stack engineering — REST API design, database modeling, authentication, payment integrations and deployment infrastructure. AI is an edge I add on top of solid fundamentals, not a replacement for them.',
+      'Not at all. Just tell me what problem you want to solve or what your business needs to do. I handle the technical planning, build, and setup — and explain everything in simple language with weekly visual previews.',
   },
   {
-    id: 'stack',
-    question: 'What stack do you work in?',
+    id: 'how-start',
+    question: 'How do we get started and how long does a project take?',
     answer:
-      'Python, Django and Django REST Framework or Node.js on the backend, with PostgreSQL. React.js, Next.js and React Native on the frontend, in JavaScript or TypeScript. Deployment and storage on AWS, with WebSockets via Daphne and Redis where real-time updates are needed.',
+      'We start with a quick message or call to clarify goals and budget. Smaller websites or AI assistants usually take 1–3 weeks; full web or mobile products take 4–8+ weeks depending on scope. You get a clear timeline before we begin.',
   },
   {
-    id: 'production',
-    question: 'Are your AI systems production-ready or prototypes?',
+    id: 'pricing',
+    question: 'How does pricing work?',
     answer:
-      'Production. The RAG pipelines, chatbots, voice agents and call agents I build are running inside real businesses — which means retries, logging, cost control and failure handling, not just a working happy path.',
+      'I offer two flexible options: a fixed-scope project quote (great for launches and MVPs) or ongoing monthly support (great for active products). Share a brief note below and I’ll send a tailored, honest quote with no hidden fees.',
   },
   {
     id: 'integrations',
-    question: 'Which third-party services have you integrated?',
+    question: 'Can you connect to the tools my business already uses?',
     answer:
-      'Stripe (Payments, Connect and Identity), Twilio, the WhatsApp Business API, the Facebook and Instagram Graph APIs, Google APIs, Slack APIs, DocuSign and SendGrid — all in production systems.',
+      'Yes — I regularly connect Stripe (payments), WhatsApp Business, Twilio (phone calls & SMS), Facebook/Instagram, Google tools, Slack, DocuSign, and email platforms so your team stops copying data manually.',
   },
   {
     id: 'remote',
-    question: 'Do you work remotely with international clients?',
+    question: 'Do you work with international clients and different time zones?',
     answer:
-      'Yes. I’m based in Sheikhupura, Pakistan (PKT, UTC+5) and work remotely worldwide. I currently work remotely full-time at FalconXoft and coordinate across time zones daily.',
+      'Yes. I’m based in Pakistan (PKT, UTC+5) and work remotely worldwide every day. I overlap comfortably with European, UK, Middle East, and morning US hours with clear written updates.',
   },
 ];
