@@ -15,13 +15,13 @@ const originals = import.meta.glob('../assets/images/**/*.{jpg,jpeg,png,svg,webp
 
 const avif = import.meta.glob('../assets/images/**/*.{jpg,jpeg,png}', {
   eager: true,
-  query: '?format=avif&quality=55',
+  query: '?format=avif&quality=78',
   import: 'default',
 }) as Record<string, string>;
 
 const webp = import.meta.glob('../assets/images/**/*.{jpg,jpeg,png}', {
   eager: true,
-  query: '?format=webp&quality=72',
+  query: '?format=webp&quality=86',
   import: 'default',
 }) as Record<string, string>;
 
