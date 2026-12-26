@@ -1,128 +1,225 @@
 import { useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
 import { site } from '@/data/site';
-import { sortedProjects } from '@/data/projects';
-import { useGsapReveal } from '@/hooks/useGsapReveal';
-import { PageTitle } from '@/components/projects/PageTitle/PageTitle';
-import { ProjectCard } from '@/components/projects/ProjectCard';
-import { ProjectSidebar } from '@/components/projects/ProjectSidebar';
-import { Pagination } from '@/components/projects/Pagination';
-
-type Layout = 'list' | 'grid-2' | 'grid-3';
-
-const PER_PAGE = 6;
-
-/** The one class that separated `blog-two-columns.html` from
- *  `blog-three-columns.html` in the original — now a prop. */
-const GRID_CLASS: Record<Layout, string> = {
-  list: 'tf-grid-layout',
-  'grid-2': 'tf-grid-layout sm-col-2',
-  'grid-3': 'tf-grid-layout sm-col-2 xl-col-3',
-};
-
-function isLayout(value: string | null): value is Layout {
-  return value === 'list' || value === 'grid-2' || value === 'grid-3';
-}
+import { getCategories, sortedProjects } from '@/data/projects';
+import { gsap, useGSAP } from '@/hooks/useGsap';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { Media } from '@/components/ui/Media';
+import { Button } from '@/components/ui/Button';
+import '@/components/projects/ProjectPages.css';
 
 export default function Projects() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  useGsapReveal(containerRef);
-
+  const pageRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
   const [params, setParams] = useSearchParams();
   const [search, setSearch] = useState('');
 
-  const layoutParam = params.get('layout');
-  const layout: Layout = isLayout(layoutParam) ? layoutParam : 'list';
   const category = params.get('category');
   const tag = params.get('tag');
-  const page = Math.max(1, Number(params.get('page') ?? '1') || 1);
+  const categories = useMemo(() => getCategories(), []);
 
   const filtered = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
+    const q = search.trim().toLowerCase();
     return sortedProjects.filter((project) => {
       if (category && project.category !== category) return false;
       if (tag && !project.tags.includes(tag)) return false;
-      if (!query) return true;
-
+      if (!q) return true;
       return [project.title, project.excerpt, project.category, ...project.tags]
         .join(' ')
         .toLowerCase()
-        .includes(query);
+        .includes(q);
     });
-  }, [search, category, tag]);
+  }, [category, tag, search]);
 
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-  const currentPage = Math.min(page, pageCount);
-  const visible = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+  useGSAP(
+    () => {
+      if (reduceMotion || !pageRef.current) return;
+      gsap.from('.pj-anim-card', {
+        opacity: 0,
+        y: 24,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: 'power3.out',
+        clearProps: 'transform',
+      });
+    },
+    { scope: pageRef, dependencies: [category, tag, reduceMotion] }
+  );
 
-  const setPage = (next: number) => {
+  const selectCategory = (next: string | null) => {
     const updated = new URLSearchParams(params);
-    if (next <= 1) updated.delete('page');
-    else updated.set('page', String(next));
+    updated.delete('tag');
+    if (next) updated.set('category', next);
+    else updated.delete('category');
     setParams(updated);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const activeFilter = category ?? tag;
+  const archiveJsonLd = [
+    {
+      '@type': 'CollectionPage',
+      name: `Projects — ${site.name}`,
+      url: `${site.url}/projects`,
+      description: `Selected work by ${site.name}: web and mobile applications, AI assistants, voice agents, and payment platforms.`,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site.url}/projects` },
+      ],
+    },
+  ];
 
   return (
-    <div ref={containerRef}>
+    <div ref={pageRef}>
       <Seo
         title={`Projects — ${site.name}`}
-        description={`Selected work by ${site.name}: full-stack web and mobile applications, production AI systems and payment integrations.`}
+        description={`Selected work by ${site.name}: web and mobile applications, AI assistants, voice agents, and payment platforms.`}
         path="/projects"
+        jsonLd={archiveJsonLd}
       />
 
-      <PageTitle title="Projects" crumbs={[{ label: 'Home', to: '/' }, { label: 'Projects' }]} />
+      <section className="pj-hero">
+        <div className="pj-hero-grid" aria-hidden="true" />
+        <div className="container pj-hero-inner">
+          <nav className="pj-crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span className="pj-crumbs-sep" aria-hidden="true">/</span>
+            <span className="pj-crumbs-current" aria-current="page">
+              Projects
+            </span>
+          </nav>
 
-      <section className="section-blog flat-spacing">
+          <div className="pj-hero-row">
+            <div>
+              <h1 className="pj-title">Selected Archive</h1>
+              <p className="pj-lead">
+                Every platform, AI assistant, and payment product I&apos;ve built end to end.
+                Filter by category or search below.
+              </p>
+            </div>
+            <Button href="/#contactScroll" variant="primary" magnetic>
+              Start a Project →
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="pj-body-sec" style={{ paddingTop: 28 }}>
         <div className="container">
-          <div className="row justify-content-between">
-            <div className="col-lg-7">
-              {activeFilter && (
-                <p className="filter-notice text-body-1 text-white-64">
-                  Showing {filtered.length} {filtered.length === 1 ? 'project' : 'projects'} in{' '}
-                  <strong className="text-white">{activeFilter}</strong>.
-                </p>
+          <div className="pj-toolbar">
+            <div className="pj-filters" role="tablist" aria-label="Filter projects by category">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={!category && !tag}
+                className={`pj-filter-pill ${!category && !tag ? 'is-active' : ''}`}
+                onClick={() => selectCategory(null)}
+              >
+                All <span className="pj-filter-count">{sortedProjects.length}</span>
+              </button>
+              {categories.map((c) => (
+                <button
+                  key={c.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={category === c.name}
+                  className={`pj-filter-pill ${category === c.name ? 'is-active' : ''}`}
+                  onClick={() => selectCategory(c.name)}
+                >
+                  {c.name} <span className="pj-filter-count">{c.count}</span>
+                </button>
+              ))}
+              {tag && (
+                <button
+                  type="button"
+                  className="pj-filter-pill is-active"
+                  onClick={() => selectCategory(null)}
+                >
+                  Tag: {tag} ×
+                </button>
               )}
-
-              <div className={GRID_CLASS[layout]}>
-                {visible.map((project) => (
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    horizontal={layout === 'list'}
-                  />
-                ))}
-              </div>
-
-              {visible.length === 0 && (
-                <p className="text-body-1 text-white-64" role="status">
-                  No projects match that search yet.
-                </p>
-              )}
-
-              <Pagination page={currentPage} pageCount={pageCount} onChange={setPage} />
             </div>
 
-            <div className="col-lg-4">
-              <ProjectSidebar
-                search={search}
-                onSearchChange={(value) => {
-                  setSearch(value);
-                  if (params.has('page')) {
-                    const updated = new URLSearchParams(params);
-                    updated.delete('page');
-                    setParams(updated, { replace: true });
-                  }
-                }}
-                activeCategory={category}
-                activeTag={tag}
+            <div className="pj-search-box">
+              <svg
+                className="pj-search-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="project-search"
+                type="search"
+                className="pj-search-input"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search projects..."
+                aria-label="Search projects"
               />
             </div>
           </div>
+
+          {filtered.length === 0 ? (
+            <div style={{ padding: '56px 0', textAlign: 'center' }}>
+              <p style={{ color: 'var(--white-64)', marginBottom: 18 }}>
+                No projects match &ldquo;{search}&rdquo;.
+              </p>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setSearch('');
+                  selectCategory(null);
+                }}
+              >
+                Reset Filters
+              </Button>
+            </div>
+          ) : (
+            <div className="pj-archive-grid">
+              {filtered.map((project) => (
+                <article className="pj-card pj-anim-card" key={project.slug}>
+                  <Link to={`/projects/${project.slug}`} className="pj-card-media">
+                    <Media
+                      src={project.cover}
+                      alt={`${project.title} preview`}
+                      width={640}
+                      height={400}
+                    />
+                  </Link>
+                  <div className="pj-card-body">
+                    <div className="pj-card-meta">
+                      <span>{project.category}</span>
+                      <span style={{ color: 'var(--white-50)' }}>{project.year}</span>
+                    </div>
+                    <h2 className="pj-card-title">{project.title}</h2>
+                    <p className="pj-card-desc">{project.excerpt}</p>
+                    <div className="pj-card-actions">
+                      <Button href={`/projects/${project.slug}`} variant="primary" size="sm">
+                        Read Case Study
+                      </Button>
+                      {project.liveUrl && (
+                        <Button href={project.liveUrl} variant="secondary" size="sm">
+                          Visit Live ↗
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

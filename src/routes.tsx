@@ -4,26 +4,26 @@ import { RootLayout } from '@/layouts/RootLayout';
 import Home from '@/pages/Home';
 import { NotFound } from '@/pages/NotFound';
 
-// Home is the entry point and stays in the main bundle; the project routes are
-// split out so a first visit does not pay for them.
 const Projects = lazy(() => import('@/pages/Projects'));
 const ProjectDetail = lazy(() => import('@/pages/ProjectDetail'));
+const Services = lazy(() => import('@/pages/Services'));
+const About = lazy(() => import('@/pages/About'));
+const Contact = lazy(() => import('@/pages/Contact'));
 
-function Fallback() {
-  return <div className="route-fallback" role="status" aria-live="polite" />;
+function RouteFallback() {
+  return <div style={{ minHeight: '60vh' }} aria-busy="true" />;
 }
 
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
-    errorElement: <NotFound />,
     children: [
       { index: true, element: <Home /> },
       {
         path: 'projects',
         element: (
-          <Suspense fallback={<Fallback />}>
+          <Suspense fallback={<RouteFallback />}>
             <Projects />
           </Suspense>
         ),
@@ -31,8 +31,32 @@ export const router = createBrowserRouter([
       {
         path: 'projects/:slug',
         element: (
-          <Suspense fallback={<Fallback />}>
+          <Suspense fallback={<RouteFallback />}>
             <ProjectDetail />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'services',
+        element: (
+          <Suspense fallback={<RouteFallback />}>
+            <Services />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'about',
+        element: (
+          <Suspense fallback={<RouteFallback />}>
+            <About />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'contact',
+        element: (
+          <Suspense fallback={<RouteFallback />}>
+            <Contact />
           </Suspense>
         ),
       },

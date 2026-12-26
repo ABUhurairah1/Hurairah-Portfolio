@@ -1,46 +1,81 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Seo } from '@/components/Seo';
 import { site, socials } from '@/data/site';
 import { getAdjacentProjects, getProjectBySlug } from '@/data/projects';
-import { useGsapReveal } from '@/hooks/useGsapReveal';
-import { PageTitle } from '@/components/projects/PageTitle/PageTitle';
-import { ProjectSidebar } from '@/components/projects/ProjectSidebar';
+import { gsap, useGSAP } from '@/hooks/useGsap';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { Media } from '@/components/ui/Media';
-import { Icon } from '@/components/ui/Icon';
+import { Button } from '@/components/ui/Button';
+import { SocialIcon } from '@/components/ui/SocialIcon';
 import { formatDate } from '@/utils/format';
 import { NotFound } from './NotFound';
-import '@/components/projects/ProjectDetail/ProjectDetail.css';
-
-/** Toggle to bring the template's comment thread back. Case studies do not
- *  usually carry one, so it is off by default. */
-const SHOW_COMMENTS = false;
+import '@/components/projects/ProjectPages.css';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [search, setSearch] = useState('');
-  useGsapReveal(containerRef);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
+
+  useGSAP(
+    () => {
+      if (reduceMotion || !pageRef.current) return;
+
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.pj-anim-hero', { opacity: 0, y: 20, duration: 0.65, stagger: 0.07 })
+        .from('.pj-spec-cell', { opacity: 0, y: 12, duration: 0.5, stagger: 0.06 }, '-=0.35')
+        .from('.pj-cover-frame', { opacity: 0, y: 24, scale: 0.985, duration: 0.7 }, '-=0.3');
+
+      gsap.from('.pj-gallery-item', {
+        opacity: 0,
+        y: 22,
+        duration: 0.6,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.pj-gallery',
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    },
+    { scope: pageRef, dependencies: [slug, reduceMotion] }
+  );
 
   if (!project) return <NotFound />;
 
   const { previous, next } = getAdjacentProjects(project.slug);
+  const isDev = project.slug === 'gioconda-ai';
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: project.title,
-    description: project.excerpt,
-    dateCreated: project.date,
-    url: `${site.url}/projects/${project.slug}`,
-    genre: project.category,
-    keywords: project.tags.join(', '),
-    creator: { '@type': 'Person', name: site.name },
-  };
+  const jsonLd = [
+    {
+      '@type': 'CreativeWork',
+      name: project.title,
+      description: project.excerpt,
+      dateCreated: project.date,
+      url: `${site.url}/projects/${project.slug}`,
+      genre: project.category,
+      keywords: project.tags.join(', '),
+      creator: { '@type': 'Person', name: site.name, url: site.url },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site.url}/projects` },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: project.title,
+          item: `${site.url}/projects/${project.slug}`,
+        },
+      ],
+    },
+  ];
 
   return (
-    <div ref={containerRef}>
+    <div ref={pageRef}>
       <Seo
         title={`${project.title} — ${site.name}`}
         description={project.excerpt}
@@ -49,159 +84,172 @@ export default function ProjectDetail() {
         jsonLd={jsonLd}
       />
 
-      <PageTitle
-        title={project.title}
-        crumbs={[
-          { label: 'Home', to: '/' },
-          { label: 'Projects', to: '/projects' },
-          { label: project.title },
-        ]}
-      />
+      <section className="pj-hero">
+        <div className="pj-hero-grid" aria-hidden="true" />
+        <div className="container pj-hero-inner">
+          <nav className="pj-crumbs pj-anim-hero" aria-label="Breadcrumb">
+            <Link to="/">Home</Link>
+            <span className="pj-crumbs-sep" aria-hidden="true">/</span>
+            <Link to="/projects">Projects</Link>
+            <span className="pj-crumbs-sep" aria-hidden="true">/</span>
+            <span className="pj-crumbs-current" aria-current="page">
+              {project.title}
+            </span>
+          </nav>
 
-      <section className="section-blog flat-spacing">
-        <div className="container">
-          <div className="row justify-content-between">
-            <div className="col-lg-7">
-              <article className="blog-single-wrap">
-                <div className="image effectFade fadeZoom">
-                  <Media
-                    src={project.cover}
-                    alt={`${project.title} cover`}
-                    width={777}
-                    height={548}
-                    priority
-                  />
-                </div>
-
-                <div className="meta-list">
-                  {project.client && (
-                    <div className="meta-item">
-                      <Icon name="user" />
-                      <span className="text-body-3 text-white-64">{project.client}</span>
-                    </div>
-                  )}
-                  <div className="meta-item">
-                    <Icon name="clock" />
-                    <time className="text-body-3 text-white-64" dateTime={project.date}>
-                      {formatDate(project.date)}
-                    </time>
-                  </div>
-                  {project.role && (
-                    <div className="meta-item">
-                      <Icon name="app" />
-                      <span className="text-body-3 text-white-64">{project.role}</span>
-                    </div>
-                  )}
-                </div>
-
-                {project.body.slice(0, 2).map((paragraph) => (
-                  <p className="text-body-2" key={paragraph.slice(0, 40)}>
-                    {paragraph}
-                  </p>
-                ))}
-
-                {project.quote && (
-                  <figure className="blockquote-wrap">
-                    <blockquote className="fw-medium text h5">“ {project.quote.text} ”</blockquote>
-                    <figcaption className="visually-hidden">{project.quote.author}</figcaption>
-                    <Media src="item/quote.png" alt="" width={200} height={155} />
-                  </figure>
-                )}
-
-                {project.body.slice(2).map((paragraph) => (
-                  <p className="text-body-2" key={paragraph.slice(0, 40)}>
-                    {paragraph}
-                  </p>
-                ))}
-
-                {project.gallery && project.gallery.length > 1 && (
-                  <div className="project-gallery tf-grid-layout sm-col-2">
-                    {project.gallery.slice(1).map((image, index) => (
-                      <div className="image effectFade fadeZoom" key={image}>
-                        <Media
-                          src={image}
-                          alt={`${project.title} — image ${index + 2}`}
-                          width={426}
-                          height={307}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div className="entry-footer">
-                  <div className="tags-links">
-                    <h2 className="text-body-1 h6">Tags:</h2>
-                    <ul className="list-tags flex-wrap">
-                      {project.tags.map((tag) => (
-                        <li key={tag}>
-                          <Link
-                            className="text-body-3"
-                            to={`/projects?tag=${encodeURIComponent(tag)}`}
-                          >
-                            {tag}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <ul className="social-links justify-content-center">
-                    {socials.map((social) => (
-                      <li key={social.label}>
-                        <a
-                          href={social.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${site.name} on ${social.label}`}
-                        >
-                          <i className={`icon ${social.icon}`} aria-hidden="true" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <nav className="project-nav" aria-label="Project navigation">
-                  {previous ? (
-                    <Link to={`/projects/${previous.slug}`} className="project-nav__link prev">
-                      <Icon name="arrow-long-left" />
-                      <span>
-                        <small className="text-body-3 text-white-64">Previous</small>
-                        <span className="text-body-1">{previous.title}</span>
-                      </span>
-                    </Link>
-                  ) : (
-                    <span />
-                  )}
-                  {next && (
-                    <Link to={`/projects/${next.slug}`} className="project-nav__link next">
-                      <span>
-                        <small className="text-body-3 text-white-64">Next</small>
-                        <span className="text-body-1">{next.title}</span>
-                      </span>
-                      <Icon name="arrow-long-right" />
-                    </Link>
-                  )}
-                </nav>
-
-                {SHOW_COMMENTS && (
-                  <div className="comment-wrap">
-                    <h2 className="heading h4">Comments</h2>
-                    <p className="text-body-1 text-white-64">No comments yet.</p>
-                  </div>
-                )}
-              </article>
+          <div className="pj-hero-row">
+            <div>
+              <h1 className="pj-title pj-anim-hero">{project.title}</h1>
+              <p className="pj-lead pj-anim-hero">{project.excerpt}</p>
             </div>
 
-            <div className="col-lg-4">
-              <ProjectSidebar
-                search={search}
-                onSearchChange={setSearch}
-                activeCategory={null}
-                activeTag={null}
-              />
+            <div className="pj-hero-actions pj-anim-hero">
+              {project.liveUrl && (
+                <Button href={project.liveUrl} variant="primary" magnetic>
+                  Visit Live Site ↗
+                </Button>
+              )}
+              <Button href="/#contactScroll" variant="secondary">
+                Build Similar Project
+              </Button>
             </div>
           </div>
+
+          <div className="pj-spec-grid">
+            <div className="pj-spec-cell">
+              <span className="pj-spec-label">Client / Product</span>
+              <span className="pj-spec-val">{project.client ?? project.title}</span>
+            </div>
+            <div className="pj-spec-cell">
+              <span className="pj-spec-label">My Role</span>
+              <span className="pj-spec-val">{project.role ?? 'Full-Stack Development'}</span>
+            </div>
+            <div className="pj-spec-cell">
+              <span className="pj-spec-label">Status</span>
+              <span className="pj-spec-val">{isDev ? 'In Development' : 'Live in Production'}</span>
+            </div>
+            <div className="pj-spec-cell">
+              <span className="pj-spec-label">Timeline</span>
+              <span className="pj-spec-val">
+                <time dateTime={project.date}>{formatDate(project.date)}</time>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="pj-body-sec">
+        <div className="container">
+          <div className="pj-cover-frame">
+            <Media
+              src={project.cover}
+              alt={`${project.title} showcase`}
+              width={1200}
+              height={760}
+              priority
+            />
+          </div>
+
+          <div className="pj-story-grid">
+            <aside className="pj-story-aside">
+              <div className="pj-aside-box">
+                <h2 className="pj-aside-heading">Category &amp; Focus</h2>
+                <div className="pj-tags">
+                  <Link
+                    to={`/projects?category=${encodeURIComponent(project.category)}`}
+                    className="pj-tag"
+                  >
+                    {project.category}
+                  </Link>
+                  {project.tags.map((tag) => (
+                    <Link
+                      key={tag}
+                      to={`/projects?tag=${encodeURIComponent(tag)}`}
+                      className="pj-tag"
+                    >
+                      {tag}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pj-aside-box">
+                <h2 className="pj-aside-heading">Need something like this?</h2>
+                <p style={{ fontSize: 14.5, lineHeight: 1.6, color: 'var(--white-64)', margin: '0 0 18px' }}>
+                  Tell me what your business needs in plain English — I&apos;ll reply within 24
+                  hours with a clear plan.
+                </p>
+                <Button href="/#contactScroll" variant="outline-crimson" size="sm">
+                  Start a Conversation →
+                </Button>
+              </div>
+
+              <div className="pj-aside-box">
+                <h2 className="pj-aside-heading">Connect</h2>
+                <div className="pj-socials">
+                  {socials.map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="pj-social-btn"
+                      aria-label={`${site.name} on ${social.label}`}
+                    >
+                      <SocialIcon label={social.label} size={17} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </aside>
+
+            <article className="pj-prose">
+              {project.body.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+              ))}
+
+              {project.gallery && project.gallery.length > 1 && (
+                <div className="pj-gallery">
+                  {project.gallery.slice(1).map((image, index) => (
+                    <div className="pj-gallery-item" key={image}>
+                      <Media
+                        src={image}
+                        alt={`${project.title} — detail ${index + 2}`}
+                        width={600}
+                        height={420}
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
+            </article>
+          </div>
+
+          <nav className="pj-nav" aria-label="Adjacent projects">
+            {previous ? (
+              <Link to={`/projects/${previous.slug}`} className="pj-nav-card">
+                <span className="pj-nav-dir">← Previous Project</span>
+                <span className="pj-nav-title">{previous.title}</span>
+              </Link>
+            ) : (
+              <Link to="/projects" className="pj-nav-card">
+                <span className="pj-nav-dir">← Archive</span>
+                <span className="pj-nav-title">All Projects</span>
+              </Link>
+            )}
+
+            {next ? (
+              <Link to={`/projects/${next.slug}`} className="pj-nav-card pj-nav-card--next">
+                <span className="pj-nav-dir">Next Project →</span>
+                <span className="pj-nav-title">{next.title}</span>
+              </Link>
+            ) : (
+              <Link to="/projects" className="pj-nav-card pj-nav-card--next">
+                <span className="pj-nav-dir">Archive →</span>
+                <span className="pj-nav-title">All Projects</span>
+              </Link>
+            )}
+          </nav>
         </div>
       </section>
     </div>
