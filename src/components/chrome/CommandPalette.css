@@ -1,0 +1,181 @@
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: start center;
+  padding: 12vh 16px 24px;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.cmd-dialog {
+  width: 100%;
+  max-width: 620px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface-elevated);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.cmd-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cmd-prompt {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.cmd-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--white);
+  font-size: 15px;
+  font-family: var(--font-body);
+}
+
+.cmd-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.cmd-esc {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white-64);
+  cursor: pointer;
+}
+
+.cmd-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cmd-item.is-active,
+.cmd-item:hover {
+  background: rgba(var(--primary-rgb), 0.14);
+  color: var(--white);
+}
+
+.cmd-item-label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.cmd-item-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cmd-item-group {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.36);
+}
+
+.cmd-item-hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--white-64);
+}
+
+.cmd-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--white-64);
+  font-size: 14px;
+}
+
+/* Floating trigger replacing the old theme-colour gear */
+.cmd-fab {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-gotop);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 12, 14, 0.85);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition:
+    border-color var(--dur-fast) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo);
+}
+
+.cmd-fab:hover,
+.cmd-fab:focus-visible {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-50%) scale(1.06);
+}
+
+@media (max-width: 767px) {
+  .cmd-backdrop {
+    padding: 8vh 14px 16px;
+  }
+  .cmd-dialog {
+    max-height: 82dvh;
+  }
+  .cmd-fab {
+    top: auto;
+    bottom: 20px;
+    right: 16px;
+    transform: none;
+  }
+  .cmd-fab:hover,
+  .cmd-fab:focus-visible {
+    transform: scale(1.06);
+  }
+}

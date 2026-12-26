@@ -4,6 +4,7 @@ import { site } from '@/data/site';
 import { useClock } from '@/hooks/useClock';
 import { useAnchorNav } from '@/hooks/useAnchorNav';
 import { Icon } from '@/components/ui/Icon';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 interface HeaderProps {
   onOpenMenu: () => void;
@@ -19,16 +20,14 @@ export function Header({ onOpenMenu, menuOpen, menuId }: HeaderProps) {
     <header className="tf-header">
       <div className="header-inner">
         <div className="container">
-          <div className="row">
-            <div className="col-6 col-md-1">
+          <div className="row align-items-center">
+            <div className="col-6 col-md-2 col-lg-1">
               <Link to="/" className="logo-site" aria-label={`${site.name} — home`}>
-                <span className="logo-monogram" aria-hidden="true">
-                  AH
-                </span>
+                <BrandLogo size="sm" />
               </Link>
             </div>
 
-            <div className="col-7 d-none d-md-block">
+            <div className="col-md-7 col-lg-6 d-none d-md-block">
               <nav className="box-navigation" aria-label="Primary">
                 <ul className="nav-menu-main">
                   {navItems.map((item, index) => {
@@ -77,7 +76,7 @@ export function Header({ onOpenMenu, menuOpen, menuId }: HeaderProps) {
               </nav>
             </div>
 
-            <div className="col-3 col-md-2 d-none d-sm-block">
+            <div className="col-lg-3 d-none d-lg-block">
               <div className="header-contact">
                 <a href={`mailto:${site.email}`} className="link text-caption">
                   {site.email.toUpperCase()}
@@ -91,7 +90,7 @@ export function Header({ onOpenMenu, menuOpen, menuId }: HeaderProps) {
               </div>
             </div>
 
-            <div className="col-6 col-sm-3 col-md-2 d-flex justify-content-end align-items-start">
+            <div className="col-6 col-md-3 col-lg-2 d-flex justify-content-end align-items-center">
               <button
                 type="button"
                 className="btn-mobile-menu open-mb-menu text-caption text-white link"

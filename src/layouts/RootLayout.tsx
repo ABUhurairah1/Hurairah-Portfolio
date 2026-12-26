@@ -1,63 +1,66 @@
-import { useCallback, useEffect, useId, useState } from 'react';
-import { Outlet, useLocation, useNavigation } from 'react-router-dom';
+import { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { useOutlet } from 'react-router-dom';
 import { Header } from '@/components/chrome/Header';
 import { MobileMenu } from '@/components/chrome/MobileMenu';
 import { Footer } from '@/components/chrome/Footer';
-import { ColorSettings } from '@/components/chrome/ColorSettings';
+import { CommandPalette } from '@/components/chrome/CommandPalette';
+import { ScrollProgress } from '@/components/chrome/ScrollProgress';
+import { PageTransition } from '@/components/chrome/PageTransition';
+import { CustomCursor } from '@/components/chrome/CustomCursor';
 import { GoTop } from '@/components/chrome/GoTop';
-import { CursorTrail } from '@/components/chrome/CursorTrail/CursorTrail';
 import { useSmoothScroll } from '@/hooks/useSmoothScroll';
-import { ScrollTrigger } from '@/hooks/useGsap';
-import { scrollTo } from '@/utils/scroll';
+
+export interface LayoutOutletContext {
+  openCommand: () => void;
+}
 
 export function RootLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
-  const navigation = useNavigation();
+  const [cmdOpen, setCmdOpen] = useState(false);
   const menuId = useId();
 
   useSmoothScroll();
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const openCommand = useCallback(() => setCmdOpen(true), []);
+  const closeCommand = useCallback(() => setCmdOpen(false), []);
 
-  // Scroll handling on navigation: honour a hash if present (including one
-  // carried over from another route by useAnchorNav), otherwise go to top.
-  useEffect(() => {
-    if (location.hash) {
-      // Wait a frame so the target section has mounted and laid out.
-      const id = requestAnimationFrame(() => scrollTo(location.hash));
-      return () => cancelAnimationFrame(id);
-    }
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [location.pathname, location.hash]);
+  const outletContext = useMemo<LayoutOutletContext>(() => ({ openCommand }), [openCommand]);
+  const outlet = useOutlet(outletContext);
 
-  // Section heights change with the route; without this, every ScrollTrigger
-  // start/end computed on the previous page would be stale.
   useEffect(() => {
-    if (navigation.state === 'idle') ScrollTrigger.refresh();
-  }, [location.pathname, navigation.state]);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
     <>
+      <CustomCursor />
+      <ScrollProgress />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
 
-      <CursorTrail />
       <GoTop />
 
       <div id="wrapper">
-        <ColorSettings />
         <Header onOpenMenu={() => setMenuOpen(true)} menuOpen={menuOpen} menuId={menuId} />
 
         <main id="main-content">
-          <Outlet />
+          <PageTransition outlet={outlet} />
         </main>
 
         <Footer />
       </div>
 
       <MobileMenu open={menuOpen} onClose={closeMenu} id={menuId} />
+      <CommandPalette open={cmdOpen} onClose={closeCommand} />
     </>
   );
 }

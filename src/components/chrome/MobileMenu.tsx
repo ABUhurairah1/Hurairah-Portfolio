@@ -7,6 +7,7 @@ import { useAnchorNav } from '@/hooks/useAnchorNav';
 import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { Icon } from '@/components/ui/Icon';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { Marquee } from '@/components/ui/Marquee';
 
 interface MobileMenuProps {
@@ -59,9 +60,7 @@ export function MobileMenu({ open, onClose, id }: MobileMenuProps) {
                 onClick={onClose}
                 aria-label={`${site.name} — home`}
               >
-                <span className="logo-monogram" aria-hidden="true">
-                  AH
-                </span>
+                <BrandLogo size="sm" />
               </Link>
               <button
                 type="button"

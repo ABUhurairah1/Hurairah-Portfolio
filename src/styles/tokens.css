@@ -1,30 +1,57 @@
-/* Design tokens.
- * The `:root` palette is the template's original, plus the spacing / radius /
- * font / z-index / breakpoint layer it never had (those values were hard-coded
- * throughout the stylesheet). */
+/* Design tokens — Option A: Pure Studio Monochrome + Pinpoint Red.
+ * 60% Clean Obsidian Zinc (#09090B / #111113 / #18181B)
+ * 35% Crisp Pure White & Cool Zinc (#FAFAFA / #A1A1AA / #71717A) — including primary CTAs
+ *  5% Pinpoint Matte Red (#E5484D) — surgical signature accent only
+ */
 :root {
-  /* --- colour (original) --- */
-  --white: #ffffff;
-  --black: #000000;
-  --primary: #07c42c;
-  --primary-rgb: 7, 196, 44;
-  --white-50: #ffffff80;
-  --white-64: #ffffffa3;
-  --white-32: #ffffff52;
-  --white-16: #ffffff29;
-  --black-64: #000000a3;
-  --black-32: #00000052;
-  --line-2: #cccccc;
-  --shadow-1: #a3a3a340;
-  --verified: #00bf43;
-  --success: #3dab25;
-  --surface: #d8d8d8;
+  /* --- 60% clean neutral zinc-black surfaces --- */
+  --bg: #09090b;
+  --surface-elevated: #111113;
+  --surface-hover: #18181b;
+  --surface-crimson-wash: transparent;
+  --border-subtle: rgba(250, 250, 250, 0.08);
+  --border-strong: rgba(250, 250, 250, 0.16);
+  --border-crimson: rgba(250, 250, 250, 0.16);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --specular-crimson: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
-  /* --- new: type --- */
+  /* --- 35% pure crisp white & cool zinc typography --- */
+  --white: #fafafa;
+  --black: #09090b;
+  --white-50: #71717a;
+  --white-64: #a1a1aa;
+  --white-32: rgba(250, 250, 250, 0.3);
+  --white-16: rgba(250, 250, 250, 0.1);
+  --black-64: rgba(9, 9, 11, 0.76);
+  --black-32: rgba(9, 9, 11, 0.42);
+  --secondary-accent: #a1a1aa;
+  --secondary-accent-rgb: 161, 161, 170;
+
+  /* --- primary CTA tokens (Vercel/Linear monochrome discipline) --- */
+  --cta-bg: #fafafa;
+  --cta-hover: #ffffff;
+  --cta-ink: #09090b;
+
+  /* --- 5% pinpoint matte red signature --- */
+  --primary: #e5484d;
+  --primary-bright: #ef5f63;
+  --primary-deep: #2a1215;
+  --primary-rgb: 229, 72, 77;
+  --primary-ink: #ffffff;
+
+  --line-2: #27272a;
+  --shadow-1: rgba(0, 0, 0, 0.55);
+  --verified: #22c55e;
+  --success: #22c55e;
+  --surface: #111113;
+
+  /* --- curated studio type system --- */
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, -apple-system, sans-serif;
   --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font_instrument: var(--font-body);
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font_instrument: var(--font-display);
 
-  /* --- new: spacing (the `flat-spacing` scale, previously hard-coded) --- */
+  /* --- spacing --- */
   --space-2: 2px;
   --space-4: 4px;
   --space-8: 8px;
@@ -37,23 +64,21 @@
   --space-64: 64px;
   --space-80: 80px;
   --space-120: 120px;
-  --section-padding: 120px;
+  --section-padding: 112px;
   --section-padding-lg: 80px;
-  --section-padding-md: 60px;
+  --section-padding-md: 56px;
 
-  /* --- new: radii --- */
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 24px;
+  /* --- crisp architectural radii --- */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
   --radius-pill: 999px;
 
-  /* --- new: layout --- */
-  --container-max: 1326px;
+  /* --- layout --- */
+  --container-max: 1280px;
   --container-gutter: 24px;
 
-  /* --- new: one documented breakpoint scale.
-   * The original mixed Bootstrap's (576/768/992/1200/1400) with its own
-   * (1440/1600). Both are kept, named, and used consistently from here on. */
+  /* --- breakpoints --- */
   --bp-sm: 576px;
   --bp-md: 768px;
   --bp-lg: 992px;
@@ -62,57 +87,16 @@
   --bp-wide: 1440px;
   --bp-ultra: 1600px;
 
-  /* --- new: z-index scale --- */
+  /* --- z-index scale --- */
   --z-base: 1;
   --z-sticky: 100;
-  --z-header: 100;
+  --z-header: 200;
   --z-gotop: 900;
   --z-offcanvas: 3000;
   --z-preloader: 9999;
 
-  /* --- new: motion --- */
+  /* --- calm, weighted motion --- */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 0.3s;
-  --dur: 0.6s;
-}
-
-/* Accent themes — set via `data-color-primary` on <html> (see useAccentColor). */
-[data-color-primary='color-primary-1'] {
-  --primary: #07c42c;
-  --primary-rgb: 7, 196, 44;
-}
-
-[data-color-primary='color-primary-2'] {
-  --primary: #f8c736;
-  --primary-rgb: 248, 199, 54;
-}
-
-[data-color-primary='color-primary-3'] {
-  --primary: #f5772e;
-  --primary-rgb: 245, 119, 46;
-}
-
-[data-color-primary='color-primary-4'] {
-  --primary: #2ac6f8;
-  --primary-rgb: 42, 198, 248;
-}
-
-[data-color-primary='color-primary-5'] {
-  --primary: #8dca37;
-  --primary-rgb: 141, 202, 55;
-}
-
-[data-color-primary='color-primary-6'] {
-  --primary: #6c34fa;
-  --primary-rgb: 108, 52, 250;
-}
-
-[data-color-primary='color-primary-7'] {
-  --primary: #f14444;
-  --primary-rgb: 241, 68, 68;
-}
-
-[data-color-primary='color-primary-8'] {
-  --primary: #e14392;
-  --primary-rgb: 225, 67, 146;
+  --dur-fast: 0.22s;
+  --dur: 0.55s;
 }

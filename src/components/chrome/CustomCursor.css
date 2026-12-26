@@ -1,0 +1,143 @@
+/* ==========================================================================
+   PRECISION MAGNETIC RETICLE CURSOR (Desktop fine-pointer only)
+   Matches the Obsidian + Platinum + Signal Crimson architectural design.
+   ========================================================================== */
+.cx-cursor-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cx-cursor-root.is-visible {
+  opacity: 1;
+}
+
+.cx-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 0 8px rgba(244, 242, 238, 0.55);
+  will-change: transform;
+  transition:
+    background-color 0.2s ease,
+    transform 0.18s var(--ease-out-expo),
+    opacity 0.2s ease;
+}
+
+.cx-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 242, 238, 0.36);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition:
+    width 0.28s var(--ease-out-expo),
+    height 0.28s var(--ease-out-expo),
+    margin 0.28s var(--ease-out-expo),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    opacity 0.2s ease;
+}
+
+.cx-label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.8);
+  transition:
+    opacity 0.2s ease,
+    transform 0.22s var(--ease-out-expo);
+}
+
+/* Interactive state (buttons, links, tabs) */
+.cx-cursor-root.is-interactive .cx-ring {
+  width: 50px;
+  height: 50px;
+  margin-left: -25px;
+  margin-top: -25px;
+  border-color: rgba(var(--primary-rgb), 0.85);
+  background: rgba(var(--primary-rgb), 0.12);
+}
+
+.cx-cursor-root.is-interactive .cx-dot {
+  background: var(--primary-bright);
+}
+
+/* Showcase / View state (project cards, gallery, prev/next) */
+.cx-cursor-root.is-view .cx-ring {
+  width: 68px;
+  height: 68px;
+  margin-left: -34px;
+  margin-top: -34px;
+  border-color: var(--primary-bright);
+  background: rgba(var(--primary-rgb), 0.94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+}
+
+.cx-cursor-root.is-view .cx-dot {
+  opacity: 0;
+}
+
+.cx-cursor-root.is-view .cx-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Text input state — stay unobtrusive while typing */
+.cx-cursor-root.is-text .cx-ring {
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  opacity: 0.35;
+}
+
+/* Active click press */
+.cx-cursor-root.is-pressed .cx-ring {
+  border-color: var(--primary-bright);
+}
+
+/* Click ripple pulse */
+.cx-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary-bright);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Disable completely on touch / coarse pointers & reduced motion */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cx-cursor-root {
+    display: none !important;
+  }
+}

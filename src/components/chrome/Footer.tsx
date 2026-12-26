@@ -1,17 +1,27 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { footerNav } from '@/data/nav';
 import { site, socials } from '@/data/site';
 import { useAnchorNav } from '@/hooks/useAnchorNav';
 import { Icon } from '@/components/ui/Icon';
+import { SocialIcon } from '@/components/ui/SocialIcon';
 import { scrollToTop } from '@/utils/scroll';
 import { useRevealContainer } from '@/hooks/useGsapReveal';
 
 export function Footer() {
   const goToAnchor = useAnchorNav();
+  const [copied, setCopied] = useState(false);
   // The reveal hook is scoped per page container, and the footer renders
   // outside <main>. Without a scope of its own its .effectFade elements were
   // never animated in, so the stylesheet's opacity: 0 stuck permanently.
   const revealRef = useRevealContainer<HTMLElement>();
+
+  const copyEmail = () => {
+    void navigator.clipboard?.writeText(site.email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    });
+  };
 
   return (
     <footer className="tf-footer" ref={revealRef}>
@@ -27,10 +37,27 @@ export function Footer() {
                 <span className="br-dot" />
                 {site.location.toUpperCase()}
               </p>
-              <p className="text-caption fw-medium mb-md-0">
+              <p className="text-caption fw-medium mb-2">
                 <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="link">
                   {site.phone}
                 </a>
+              </p>
+              <p className="text-caption fw-medium mb-md-0">
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="link"
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    color: copied ? 'var(--primary)' : 'inherit',
+                    cursor: 'pointer',
+                    fontFamily: 'var(--font-mono)',
+                  }}
+                >
+                  {copied ? 'COPIED ✓' : site.email}
+                </button>
               </p>
             </div>
 
@@ -51,16 +78,22 @@ export function Footer() {
                 </li>
                 {footerNav.map((item) => (
                   <li key={item.label}>
-                    <a
-                      href={item.href}
-                      className="link letter-space--2 h5"
-                      onClick={(event) => {
-                        event.preventDefault();
-                        goToAnchor(item.href);
-                      }}
-                    >
-                      {item.label}
-                    </a>
+                    {item.href.startsWith('#') ? (
+                      <a
+                        href={item.href}
+                        className="link letter-space--2 h5"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          goToAnchor(item.href);
+                        }}
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link to={item.href} className="link letter-space--2 h5">
+                        {item.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -80,11 +113,12 @@ export function Footer() {
                   <li key={social.label}>
                     <a
                       href={social.url}
-                      className="link letter-space--2 h5"
+                      className="link letter-space--2 h5 d-inline-flex align-items-center gap-2"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {social.label}
+                      <SocialIcon label={social.label} size={18} />
+                      <span>{social.label}</span>
                     </a>
                   </li>
                 ))}
@@ -96,9 +130,6 @@ export function Footer() {
 
       <div className="footer-bottom">
         <div className="container">
-          {/* The template's wordmark was a PNG that literally read "DAVIES".
-              Setting it in the site font instead keeps it in sync with
-              `site.wordmark` and costs one less image request. */}
           <div className="img-agency">
             <p className="agency-wordmark effectFade fadeZoom" aria-hidden="true">
               {site.wordmark}

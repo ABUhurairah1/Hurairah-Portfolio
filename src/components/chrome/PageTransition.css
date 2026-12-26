@@ -1,0 +1,66 @@
+.pt-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.pt-curtain.is-active {
+  visibility: visible;
+  pointer-events: all;
+}
+
+.pt-panel {
+  width: calc(100% + 1px);
+  margin-right: -1px;
+  height: 100%;
+  background: var(--surface-elevated);
+  box-shadow: inset -1px 0 0 rgba(250, 250, 250, 0.05);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.pt-panel:last-child {
+  width: 100%;
+  margin-right: 0;
+  box-shadow: none;
+}
+
+.pt-center {
+  position: fixed;
+  inset: 0;
+  z-index: 6001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.pt-center.is-active {
+  visibility: visible;
+}
+
+.pt-bar {
+  width: 64px;
+  height: 2px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.pt-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white-50);
+}
