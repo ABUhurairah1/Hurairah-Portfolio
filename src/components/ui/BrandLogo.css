@@ -1,0 +1,40 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.05em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  color: var(--white);
+  user-select: none;
+  border: none;
+  background: transparent;
+}
+
+.brand-logo__letters {
+  display: inline-block;
+  font-weight: 800;
+}
+
+.brand-logo__dot {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 1.5px;
+  background: var(--primary);
+  flex-shrink: 0;
+  transform: translateY(-0.02em);
+}
+
+.brand-logo--sm {
+  font-size: 26px;
+}
+
+.brand-logo--md {
+  font-size: 38px;
+}
+
+.brand-logo--lg {
+  font-size: 58px;
+}

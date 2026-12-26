@@ -31,10 +31,13 @@ const today = new Date().toISOString().slice(0, 10);
 
 const urls = [
   { loc: '/', priority: '1.0', changefreq: 'monthly' },
-  { loc: '/projects', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/projects', priority: '0.9', changefreq: 'monthly' },
+  { loc: '/services', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/about', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/contact', priority: '0.8', changefreq: 'monthly' },
   ...slugs.map((slug) => ({
     loc: `/projects/${slug}`,
-    priority: '0.6',
+    priority: '0.7',
     changefreq: 'yearly',
   })),
 ];

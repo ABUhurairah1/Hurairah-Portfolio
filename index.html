@@ -3,123 +3,165 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
-    <meta name="theme-color" content="#000000" />
+    <title>Abu Hurairah — Full-Stack Web &amp; AI Developer</title>
+    <meta
+      name="description"
+      content="Full-stack web and AI developer. I build scalable web and mobile applications with Django, DRF, Node.js, React and Next.js — and the production AI systems that power them."
+    />
+    <meta name="author" content="Abu Hurairah" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
 
-    <!-- The hero poster carries the first paint; the background video itself is
-         deferred until the browser is idle (see Hero.tsx). -->
-    <link rel="preload" as="image" href="/videos/corridor-poster.jpg" fetchpriority="high" />
-    <script>
-      // Apply the saved accent before first paint so the swatch never flashes.
-      // The preloader paints before the stylesheet lands, so it cannot read
-      // --primary from tokens.css; mirror the chosen hex into a variable of its
-      // own. Keep this map in sync with [data-color-primary] in tokens.css.
-      try {
-        var accents = {
-          'color-primary-1': '#07c42c',
-          'color-primary-2': '#f8c736',
-          'color-primary-3': '#f5772e',
-          'color-primary-4': '#2ac6f8',
-          'color-primary-5': '#8dca37',
-          'color-primary-6': '#6c34fa',
-          'color-primary-7': '#f14444',
-          'color-primary-8': '#e14392',
-        };
-        var a = localStorage.getItem('accent-color');
-        if (a && accents[a]) document.documentElement.setAttribute('data-color-primary', a);
-        document.documentElement.style.setProperty(
-          '--preloader-accent',
-          accents[a] || accents['color-primary-1']
-        );
-      } catch (e) {}
-    </script>
+    <!-- Favicon & App Icon Suite -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#09090b" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Static Social / Open Graph fallback for crawlers that do not execute JS -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abu Hurairah" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Abu Hurairah — Full-Stack Web &amp; AI Developer" />
+    <meta
+      property="og:description"
+      content="Websites, apps, and 24/7 AI assistants that real businesses run on every day."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abu Hurairah — Websites, Apps &amp; AI Systems" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abu Hurairah — Full-Stack Web &amp; AI Developer" />
+    <meta
+      name="twitter:description"
+      content="Websites, apps, and 24/7 AI assistants that real businesses run on every day."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Abu Hurairah — Websites, Apps &amp; AI Systems" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="counter-scroll">
     <!--
-      A direct port of gsapAnimation.js -> loader(): same eight bars, same two-
-      at-a-time pacing, same clip wipe, same `window.load` trigger, and it
-      replays on every full page load exactly as the legacy site did.
-
-      Markup, styles and animation all live here rather than in React or in the
-      stylesheet. The overlay has to be on screen before the bundle arrives, and
-      the Web Animations API covers this timeline without gsap, so nothing about
-      it waits on JavaScript that has not downloaded yet.
-
-      Skipped for visitors who prefer reduced motion — a full-screen flashing
-      wipe is what that setting exists to prevent. That is the one intentional
-      departure from the legacy behaviour.
+      First-time entry preloader — mirrors the 5-panel obsidian architectural
+      shutter in PageTransition.tsx using the Web Animations API so it paints
+      instantly before the JS bundle loads, runs once per session, and skips
+      for visitors who prefer reduced motion.
     -->
     <style>
       #preloader {
         position: fixed;
         inset: 0;
         z-index: 9999999;
-        background-color: #000;
         overflow: hidden;
-        clip-path: inset(0 0 0 0);
+        pointer-events: all;
       }
-      #preloader .site-name {
+      #preloader .pl-curtain {
         position: absolute;
         inset: 0;
         display: grid;
-        place-content: center;
-        text-align: center;
+        grid-template-columns: repeat(5, 1fr);
       }
-      #preloader .site-name span {
-        font-family: 'Figtree', system-ui, sans-serif;
-        font-size: 80px;
-        /* The grid parent blockifies this span, so it takes a line box of its
-           own. Without an explicit ratio it would inherit the body's fixed
-           24px and crop the 80px glyphs top and bottom. */
-        line-height: 1.1;
-        font-weight: 800;
-        color: #fff;
-        text-transform: uppercase;
+      #preloader .pl-panel {
+        width: calc(100% + 1px);
+        margin-right: -1px;
+        height: 100%;
+        background: #111113;
+        box-shadow: inset -1px 0 0 rgba(250, 250, 250, 0.05);
+        transform: scaleY(1);
+        transform-origin: top center;
+        will-change: transform;
+        backface-visibility: hidden;
       }
-      @media (max-width: 767px) {
-        #preloader .site-name span {
-          font-size: 40px;
-        }
+      #preloader .pl-panel:last-child {
+        width: 100%;
+        margin-right: 0;
+        box-shadow: none;
       }
-      #preloader .preloader-gutters {
+      #preloader .pl-center {
         position: absolute;
         inset: 0;
         z-index: 2;
         display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        text-align: center;
+        will-change: transform, opacity;
       }
-      #preloader .bar {
-        position: relative;
-        width: 12.5%;
-        height: 100%;
+      #preloader .pl-mark {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.05em;
+        font-family: 'Bricolage Grotesque', 'Figtree', system-ui, -apple-system, sans-serif;
+        font-size: 64px;
+        font-weight: 800;
+        letter-spacing: -0.065em;
+        line-height: 0.9;
+        color: #fafafa;
+        user-select: none;
       }
-      #preloader .inner-bar {
-        position: absolute;
-        inset: 0 auto 0 0;
-        /* Legacy grew these bars by animating `width`, which is a layout
-           property: every frame re-runs layout on the main thread, so anything
-           else running there stalls the fill. A full-width bar scaled from the
-           left draws the identical rectangle on the compositor instead. */
+      #preloader .pl-dot {
+        display: inline-block;
+        width: 0.19em;
+        height: 0.19em;
+        border-radius: 1.5px;
+        background: #e5484d;
+        transform: translateY(-0.02em);
+      }
+      #preloader .pl-bar-track {
+        width: 72px;
+        height: 2px;
+        background: rgba(250, 250, 250, 0.1);
+        overflow: hidden;
+      }
+      #preloader .pl-bar {
         width: 100%;
         height: 100%;
+        background: #e5484d;
         transform: scaleX(0);
         transform-origin: left center;
         will-change: transform;
-        background-color: var(--preloader-accent, #07c42c);
+      }
+      #preloader .pl-label {
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #71717a;
+      }
+      @media (max-width: 767px) {
+        #preloader .pl-mark {
+          font-size: 48px;
+        }
       }
     </style>
 
-    <div id="preloader" class="preloader overflow-hidden" aria-hidden="true">
-      <div class="site-name"><span>ABU HURAIRAH</span></div>
-      <div class="preloader-gutters">
-        <div class="bar"><div class="inner-bar"></div></div>
-        <div class="bar"><div class="inner-bar"></div></div>
-        <div class="bar"><div class="inner-bar"></div></div>
-        <div class="bar"><div class="inner-bar"></div></div>
-        <div class="bar"><div class="inner-bar"></div></div>
-        <div class="bar"><div class="inner-bar"></div></div>
-        <div class="bar"><div class="inner-bar"></div></div>
-        <div class="bar"><div class="inner-bar"></div></div>
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="pl-curtain">
+        <div class="pl-panel"></div>
+        <div class="pl-panel"></div>
+        <div class="pl-panel"></div>
+        <div class="pl-panel"></div>
+        <div class="pl-panel"></div>
+      </div>
+      <div class="pl-center">
+        <span class="pl-mark">AH<span class="pl-dot"></span></span>
+        <div class="pl-bar-track"><div class="pl-bar"></div></div>
+        <span class="pl-label">ABU HURAIRAH // PORTFOLIO</span>
       </div>
     </div>
 
@@ -128,20 +170,21 @@
         var root = document.getElementById('preloader');
         if (!root) return;
 
-        // Idempotent: the safety timeout below and the wipe both call it.
         function done() {
-          root.remove();
+          if (root.parentNode) root.remove();
         }
 
         try {
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            root.remove();
+          if (
+            matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            sessionStorage.getItem('ah_intro_seen') === '1'
+          ) {
+            done();
             return;
           }
+          sessionStorage.setItem('ah_intro_seen', '1');
         } catch (e) {}
 
-        // Anything unexpected here would leave a full-screen overlay pinned over
-        // the site, so every failure path clears it rather than trapping it.
         if (typeof root.animate !== 'function') return done();
 
         var started = false;
@@ -149,58 +192,56 @@
           if (started) return;
           started = true;
           try {
-            var bars = [].slice.call(root.querySelectorAll('.inner-bar'));
-            var STEP = 600;
+            var center = root.querySelector('.pl-center');
+            var bar = root.querySelector('.pl-bar');
+            var panels = [].slice.call(root.querySelectorAll('.pl-panel'));
+            var ease = 'cubic-bezier(0.76, 0, 0.24, 1)';
 
-            // Bars fill two at a time: half the step racing to a random width,
-            // half covering whatever is left. Same 0.3s + 0.3s pacing per pair
-            // as gsapAnimation.js -> loader().
-            bars.forEach(function (bar, i) {
+            // 1. Sweep the surgical red progress line left-to-right
+            if (bar) {
               bar.animate(
+                [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+                { duration: 480, easing: ease, fill: 'forwards' }
+              );
+            }
+
+            // 2. Lift and fade the centerpiece out cleanly
+            if (center) {
+              center.animate(
                 [
-                  { transform: 'scaleX(0)', offset: 0 },
-                  { transform: 'scaleX(' + Math.random().toFixed(3) + ')', offset: 0.5 },
-                  { transform: 'scaleX(1)', offset: 1 },
+                  { opacity: 1, transform: 'translateY(0)' },
+                  { opacity: 0, transform: 'translateY(-12px)' },
                 ],
+                { duration: 240, delay: 540, easing: 'ease-in', fill: 'forwards' }
+              );
+            }
+
+            // 3. Sweep the 5 obsidian shutters upward in a staggered wave
+            var animations = panels.map(function (panel, i) {
+              return panel.animate(
+                [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }],
                 {
-                  duration: STEP,
-                  delay: Math.floor(i / 2) * STEP,
-                  easing: 'linear',
+                  duration: 520,
+                  delay: 640 + i * 48,
+                  easing: ease,
                   fill: 'forwards',
                 }
-              );
+              ).finished;
             });
 
-            root
-              .animate([{ clipPath: 'inset(0 0 0 0%)' }, { clipPath: 'inset(0 0 0 100%)' }], {
-                duration: 300,
-                delay: Math.ceil(bars.length / 2) * STEP,
-                easing: 'linear',
-                fill: 'forwards',
-              })
-              .finished.then(done, done);
-
-            // Backstop for a tab that is throttled or backgrounded mid-run.
-            setTimeout(done, Math.ceil(bars.length / 2) * STEP + 3000);
+            Promise.all(animations).then(done, done);
+            setTimeout(done, 2400);
           } catch (e) {
             done();
           }
         }
 
-        // Legacy hung the wipe off `$(window).on("load")`. Matching that is not
-        // just for fidelity: by then the bundle has parsed and the images have
-        // settled, so nothing is left to contend for the main thread mid-run.
-        // Starting earlier meant React's boot — a 383ms task under a 4x CPU
-        // throttle — landed in the middle of the fill and froze it.
         if (document.readyState === 'complete') start();
         else window.addEventListener('load', start, { once: true });
 
-        // Legacy could rely on `load` firing because it was a plain static page.
-        // A stalled request here would hold a full-screen overlay over the site
-        // indefinitely, so cap the wait and run anyway.
         setTimeout(function () {
-          if (document.readyState !== 'complete') start();
-        }, 8000);
+          if (!started) start();
+        }, 4500);
       })();
     </script>
 
