@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules
+dist
+
+# Version control & editor/OS files
+.git
+.gitignore
+.DS_Store
+*.log
+
+# Secrets & local environment files (pass VITE_* via --build-arg instead)
+.env
+.env.*
+
+# Non-runtime / local-only files
+legacy
+diag-tmp.mjs
+README.md
+aboutme.md
+vercel.json
+
+# Docker config itself
+Dockerfile
+compose.yaml
+.dockerignore

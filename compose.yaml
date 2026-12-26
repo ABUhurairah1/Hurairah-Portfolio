@@ -1,0 +1,49 @@
+name: hurairah-portfolio
+
+services:
+  web:
+    build:
+      context: .
+      target: runtime
+      args:
+        VITE_SITE_URL: ${VITE_SITE_URL:-https://example.com}
+        VITE_CONTACT_ENDPOINT: ${VITE_CONTACT_ENDPOINT:-}
+    image: hurairah-portfolio:local
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+      - /var/cache/nginx:mode=0755,uid=101,gid=101
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+  dev:
+    profiles:
+      - dev
+    build:
+      context: .
+      target: dev
+    ports:
+      - "${DEV_PORT:-5173}:5173"
+    environment:
+      - VITE_SITE_URL=${VITE_SITE_URL:-http://localhost:5173}
+      - VITE_CONTACT_ENDPOINT=${VITE_CONTACT_ENDPOINT:-}
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
