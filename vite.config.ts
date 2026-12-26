@@ -15,12 +15,10 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        // Split the three heavy vendors so a change to app code does not
-        // invalidate them in the browser cache.
+        // Split heavy vendors so app edits do not invalidate browser caches.
         manualChunks(id: string) {
           if (!id.includes('node_modules')) return undefined;
           if (/[\\/]node_modules[\\/](gsap|@gsap)[\\/]/.test(id)) return 'gsap';
-          if (/[\\/]node_modules[\\/]swiper[\\/]/.test(id)) return 'swiper';
           if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/.test(id))
             return 'react-vendor';
           return undefined;
