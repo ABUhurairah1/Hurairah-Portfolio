@@ -1,119 +1,501 @@
-.section-hero-v1 {
-  padding-top: 120px;
-  padding-bottom: 60px;
-  min-height: 900px;
+/* ==========================================================================
+   3D ORBITAL PROJECT RING HERO
+   Centered bold "Abu Hurairah." centerpiece framed inside a steeply tilted
+   3D circular ring of double-sided project cards. Hovering any card smoothly
+   unfolds & maximizes THAT EXACT CARD flat in front of the viewer.
+   ========================================================================== */
+.orb-hero {
+  --orbit-radius: clamp(355px, 29.5vw, 430px);
+  --card-w: clamp(160px, 13.5vw, 198px);
+  --card-h: clamp(112px, 9.4vw, 138px);
+
   position: relative;
-  display: flex;
-  align-items: end;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 124px 0 96px;
+  background: var(--bg);
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* The template's scale was tuned for a six-letter wordmark; "HURAIRAH" is
-   eight, so it is stepped down to keep the name inside its column instead of
-   running under the intro copy on the right. */
-.section-hero-v1 .davies-large {
-  font-size: clamp(56px, 11.6vw, 150px);
-  line-height: clamp(68px, 10.2vw, 132px);
-  font-weight: 550;
-  letter-spacing: -0.06em;
-}
-
-.section-hero-v1 .overlay {
+.orb-grid-bg {
   position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
+  inset: 0;
   z-index: 0;
-  height: 200px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
-}
-
-.section-hero-v1 .bg-video {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-
-.section-hero-v1 .bg-video .video-overlay {
-  position: absolute;
-  inset: 0;
-  background-color: var(--primary);
-  mix-blend-mode: hue;
   pointer-events: none;
+  background-image:
+    linear-gradient(rgba(250, 250, 250, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(250, 250, 250, 0.024) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(ellipse 72% 66% at 50% 50%, #000 15%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 50%, #000 15%, transparent 90%);
 }
 
-.section-hero-v1 .bg-video .video-overlay-2 {
+/* ---- 3D Perspective Orbital Halo ---- */
+.orb-stage {
   position: absolute;
   inset: 0;
-  background-color: #000000;
-  opacity: 0.18;
-}
-
-.section-hero-v1 .content-wrap {
-  width: 100%;
-  position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1850px;
+  perspective-origin: 50% 50%;
+  pointer-events: none;
+  transform: translateY(18px);
+  transition: z-index 0s;
 }
 
-.section-hero-v1 .content-wrap .container {
+/* Elevate the 3D stage above the center typography whenever a card maximizes */
+.orb-hero.has-active-card .orb-stage {
+  z-index: 12;
+}
+
+.orb-tilt {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-52deg) rotateZ(-13deg);
+  will-change: transform;
+}
+
+.orb-ring {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.orb-card {
+  --focus: 0;
+  position: absolute;
+  top: calc(var(--card-h) / -2);
+  left: calc(var(--card-w) / -2);
+  width: var(--card-w);
+  height: var(--card-h);
+  pointer-events: auto;
+  transform-style: preserve-3d;
+  z-index: 1;
+  transition: opacity 0.35s ease;
+}
+
+.orb-card[data-focused='true'] {
+  z-index: 5;
+}
+
+.orb-card.is-dimmed {
+  opacity: 0.28;
+}
+
+.orb-card.is-maximized {
+  z-index: 50;
+  opacity: 1;
+}
+
+.orb-card-media {
+  position: relative;
+  width: 100%;
   height: 100%;
+  transform-style: preserve-3d;
+  border-radius: 14px;
+  transform: scale(calc(1 + var(--focus, 0) * 0.26))
+    translateZ(calc(var(--focus, 0) * 26px));
+  box-shadow: 0 calc(16px + var(--focus, 0) * 18px) calc(38px + var(--focus, 0) * 28px)
+    rgba(0, 0, 0, 0.78);
+  filter: brightness(calc(0.84 + var(--focus, 0) * 0.22));
+  transition:
+    transform 0.56s var(--ease-out-expo),
+    box-shadow 0.5s var(--ease-out-expo),
+    filter 0.35s ease;
+  will-change: transform;
 }
 
-.section-hero-v1 .col-left .tf-list {
-  margin-bottom: 273px;
+/* That exact card unfolds completely flat, pops in front of you & maximizes */
+.orb-card.is-maximized .orb-card-media {
+  transform: var(--max-transform);
+  box-shadow: 0 38px 90px rgba(0, 0, 0, 0.94);
+  filter: brightness(1.06);
 }
 
-.section-hero-v1 .col-right .top {
-  margin-bottom: 303px;
+/* True double-sided card faces (front + 180deg back) — zero mirrored text */
+.orb-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #141418;
+  border: 1px solid rgba(250, 250, 250, calc(0.08 + var(--focus, 0) * 0.14));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: border-color 0.35s ease;
 }
 
-.section-hero-v1 .col-right .desc {
-  margin-bottom: 40px;
+.orb-card-face--front {
+  transform: rotateY(0deg);
 }
 
-.section-hero-v1 .col-left,
-.section-hero-v1 .col-right {
+.orb-card-face--back {
+  transform: rotateY(180deg);
+}
+
+.orb-card.is-maximized .orb-card-face {
+  border-color: rgba(250, 250, 250, 0.28);
+}
+
+.orb-card-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.65s var(--ease-out-expo);
+}
+
+.orb-card.is-maximized .orb-card-face img {
+  transform: scale(1.06);
+}
+
+.orb-card-overlay {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 100%;
+  padding: 9px 11px;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 9, 11, 0.42) 0%,
+    rgba(9, 9, 11, 0.1) 36%,
+    rgba(9, 9, 11, 0.9) 100%
+  );
+  transition: background 0.35s ease;
 }
 
-@media (min-width: 1200px) {
-  .section-hero-v1 .col-right .top {
-    padding-top: 24px;
+.orb-card.is-maximized .orb-card-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 9, 11, 0.64) 0%,
+    rgba(9, 9, 11, 0.3) 34%,
+    rgba(9, 9, 11, 0.96) 100%
+  );
+}
+
+.orb-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.orb-card-cat {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--white);
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid rgba(250, 250, 250, 0.16);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.28s ease,
+    transform 0.35s var(--ease-out-expo);
+}
+
+.orb-card.is-maximized .orb-card-cat {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.orb-card-year {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--white-64);
+  margin-left: auto;
+}
+
+.orb-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.orb-card-title {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Details expand seamlessly inside that exact card when maximized (~2x scale = crisp 15-16px rendered text) */
+.orb-card-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s var(--ease-out-expo),
+    opacity 0.28s ease;
+}
+
+.orb-card.is-maximized .orb-card-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.orb-card-details > * {
+  overflow: hidden;
+}
+
+.orb-card-excerpt {
+  margin: 2px 0 5px;
+  font-size: 7.5px;
+  line-height: 1.42;
+  color: rgba(250, 250, 250, 0.8);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.orb-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(250, 250, 250, 0.14);
+}
+
+.orb-card-tags {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.orb-card-tag {
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white-64);
+  padding: 1.5px 5px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(250, 250, 250, 0.14);
+  white-space: nowrap;
+}
+
+.orb-card-cta {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* Subtle edge vignette only — center is naturally open inside the 3D halo */
+.orb-center-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 24% 20% at 50% 50%,
+    rgba(9, 9, 11, 0.45) 0%,
+    transparent 100%
+  );
+}
+
+/* ---- Centered Editorial Centerpiece ---- */
+.orb-center {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto;
+  pointer-events: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.orb-hero.has-active-card .orb-center {
+  opacity: 0.22;
+  filter: blur(1.5px);
+}
+
+.orb-center > * {
+  pointer-events: auto;
+}
+
+.orb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--white-64);
+}
+
+.orb-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.orb-name {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  color: var(--white);
+  margin: 0 0 14px;
+}
+
+.orb-name-dot {
+  color: var(--primary);
+}
+
+.orb-desc {
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.58;
+  color: var(--white-64);
+  max-width: 430px;
+  margin: 0 auto 22px;
+}
+
+.orb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ---- Minimal Prev / Next Orbit Controls ---- */
+.orb-controls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(17, 17, 19, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.orb-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--white-64);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s var(--ease-out-expo);
+}
+
+.orb-ctrl-btn:hover {
+  color: var(--white);
+  background: rgba(250, 250, 250, 0.08);
+}
+
+.orb-ctrl-btn:active {
+  transform: scale(0.92);
+}
+
+.orb-ctrl-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-subtle);
+  margin: 0 2px;
+}
+
+@media (max-width: 1199px) {
+  .orb-hero {
+    --orbit-radius: clamp(300px, 32vw, 360px);
+    --card-w: 146px;
+    --card-h: 102px;
   }
 }
 
-@media (max-width: 1599px) {
-  .section-hero-v1 {
-    min-height: 100vh;
+@media (max-height: 780px) and (min-width: 992px) {
+  .orb-hero {
+    --orbit-radius: clamp(300px, 37vh, 365px);
+    --card-w: clamp(138px, 11.4vw, 166px);
+    --card-h: clamp(96px, 8vw, 116px);
+    padding: 108px 0 84px;
   }
-  .section-hero-v1 .col-left .tf-list {
-    margin-bottom: 150px;
-  }
-  .section-hero-v1 .col-right .top {
-    margin-bottom: 150px;
-  }
-  .section-hero-v1 .col-right .desc {
-    margin-bottom: 24px;
+  .orb-controls {
+    bottom: 16px;
   }
 }
 
-@media (max-width: 767px) {
-  .section-hero-v1 .col-left {
-    margin-bottom: 50px;
-    height: unset;
-  }
-  .section-hero-v1 .col-left .tf-list {
-    margin-bottom: 30px;
-  }
-  .section-hero-v1 .col-right .top {
-    margin-bottom: 30px;
+@media (max-width: 991px) {
+  .orb-hero {
+    --orbit-radius: clamp(235px, 34vw, 275px);
+    --card-w: 124px;
+    --card-h: 86px;
+    min-height: 86svh;
+    padding: 112px 0 88px;
   }
 }
 
 @media (max-width: 575px) {
-  .section-hero-v1 {
-    min-height: 500px;
+  .orb-hero {
+    --orbit-radius: min(44vw, 185px);
+    --card-w: 96px;
+    --card-h: 68px;
+    min-height: 82svh;
+    padding: 104px 0 84px;
+  }
+  .orb-stage {
+    opacity: 0.62;
+    transform: translateY(8px);
+  }
+  .orb-controls {
+    bottom: 18px;
+  }
+  .orb-actions {
+    width: 100%;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .orb-actions .ui-btn--icon-only {
+    display: none;
+  }
+  .orb-actions .ui-btn:not(.ui-btn--icon-only) {
+    flex: 1 1 140px;
   }
 }

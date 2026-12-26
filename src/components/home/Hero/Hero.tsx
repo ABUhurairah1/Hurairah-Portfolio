@@ -1,109 +1,83 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 import { site } from '@/data/site';
 import { Button } from '@/components/ui/Button';
+import { gsap, useGSAP } from '@/hooks/useGsap';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { HeroOrbitRing } from './HeroOrbitRing';
 import './Hero.css';
 
-/**
- * The hero. One change of substance from the template: the wordmark was a
- * `<div>`, which left the home page with no `<h1>` at all. It is a heading
- * here, styled identically.
- */
-export function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
+interface HeroProps {
+  onOpenCommand?: () => void;
+}
+
+export function Hero({ onOpenCommand }: HeroProps) {
+  const heroRef = useRef<HTMLElement>(null);
+  const [hasActiveCard, setHasActiveCard] = useState(false);
   const reduceMotion = usePrefersReducedMotion();
-  const [loadVideo, setLoadVideo] = useState(false);
 
-  // The background loop is ~1.4 MB and purely decorative. Fetching it during
-  // the initial load pushed out both FCP and LCP, so the poster carries the
-  // first paint and the video is attached once the browser is idle.
-  useEffect(() => {
-    if (reduceMotion) return;
+  useGSAP(
+    () => {
+      if (reduceMotion) return;
 
-    const start = () => setLoadVideo(true);
-    const idle = window.requestIdleCallback?.(start, { timeout: 2500 });
-    const timer = idle === undefined ? window.setTimeout(start, 900) : undefined;
-
-    return () => {
-      if (idle !== undefined) window.cancelIdleCallback?.(idle);
-      if (timer !== undefined) window.clearTimeout(timer);
-    };
-  }, [reduceMotion]);
-
-  useEffect(() => {
-    if (loadVideo) videoRef.current?.load();
-  }, [loadVideo]);
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.orb-hero-anim', {
+        opacity: 0,
+        y: 20,
+        duration: 0.72,
+        stagger: 0.08,
+        clearProps: 'transform',
+      });
+    },
+    { scope: heroRef, dependencies: [reduceMotion] }
+  );
 
   return (
-    <div className="section-hero-v1">
-      <div className="overlay" />
-      <div className="bg-video">
-        <video
-          ref={videoRef}
-          muted
-          autoPlay
-          loop
-          playsInline
-          poster="/videos/corridor-poster.jpg"
-          preload="none"
-          aria-hidden="true"
-          tabIndex={-1}
-        >
-          {loadVideo && (
-            <>
-              <source src="/videos/corridor.webm" type="video/webm" />
-              <source src="/videos/corridor.mp4" type="video/mp4" />
-            </>
+    <section
+      className={`orb-hero ${hasActiveCard ? 'has-active-card' : ''}`}
+      ref={heroRef}
+      aria-labelledby="hero-heading"
+    >
+      <div className="orb-grid-bg" aria-hidden="true" />
+      <HeroOrbitRing onActiveChange={setHasActiveCard} />
+      <div className="orb-center-scrim" aria-hidden="true" />
+
+      <div className="container orb-center">
+        <div className="orb-pill orb-hero-anim">
+          <span className="orb-pill-dot" aria-hidden="true" />
+          <span>Full-Stack Web &amp; AI Developer</span>
+        </div>
+
+        <h1 id="hero-heading" className="orb-name orb-hero-anim">
+          {site.name}
+          <span className="orb-name-dot">.</span>
+        </h1>
+
+        <p className="orb-desc orb-hero-anim">
+          I build scalable web &amp; mobile applications and 24/7 AI assistants that real businesses
+          run on every day.
+        </p>
+
+        <div className="orb-actions orb-hero-anim">
+          <Button href="/contact" variant="primary" magnetic>
+            Contact Me
+            <ArrowRight size={15} strokeWidth={2} />
+          </Button>
+          <Button href="/projects" variant="secondary">
+            All Projects
+          </Button>
+          {onOpenCommand && (
+            <Button
+              variant="ghost"
+              iconOnly
+              onClick={onOpenCommand}
+              aria-label="Open quick command palette"
+            >
+              <kbd style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>⌘K</kbd>
+            </Button>
           )}
-        </video>
-        <div className="video-overlay" />
-        <div className="video-overlay-2" />
-        <div className="video-overlay-2" />
-      </div>
-
-      <div className="content-wrap">
-        <div className="container">
-          <div className="row">
-            <div className="col-md-8">
-              <div className="col-left">
-                <ul className="tf-list vertical text-caption fw-medium">
-                  {site.roles.map((role) => (
-                    <li key={role}>
-                      <span className="link effectFade fadeUp">{role}</span>
-                    </li>
-                  ))}
-                </ul>
-                <h1 className="davies-large">
-                  <div className="effectFade fadeRotateX">
-                    {site.wordmark}
-                    <span className="text-primary">_</span>
-                  </div>
-                </h1>
-              </div>
-            </div>
-
-            <div className="col-md-4">
-              <div className="col-right">
-                <div className="top text-caption fw-medium d-flex justify-content-between align-items-center effectFade">
-                  <p className="title text-has-dot">
-                    <span className="br-dot" />
-                    {site.availability}
-                  </p>
-                  <span>© {site.year}</span>
-                </div>
-                <div className="bot">
-                  <p className="desc text-white-64 effectFade fadeRight view-visible">
-                    {site.intro}
-                  </p>
-                  <div className="effectFade fadeRight view-visible">
-                    <Button href="#contactScroll">START A PROJECT</Button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
